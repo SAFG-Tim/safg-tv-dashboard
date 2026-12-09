@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAFG Today</title>
+<style>
+  /* Built for a 16:9 TV. Everything is sized in vw so it scales to whatever
+     resolution the Fire Stick's browser reports (960, 1280 or 1920 wide). */
+  :root {
+    color-scheme: dark;
+    --surface-0: #111111;
+    --surface-1: #191919;
+    --surface-2: #232323;
+    --track: #383838;
+    --text-primary: #efefef;
+    --text-secondary: #9c9c9c;
+    --series-1: #338ced;   /* bars: shipped value */
+    --good: #0aac23;       /* route done */
+    --warning: #fbb315;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: var(--surface-0); color: var(--text-primary);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    overflow: hidden; cursor: none; }
+  .screen { height: 100vh; width: 100vw; padding: 2.2vw 2.6vw; display: grid;
+    grid-template-rows: auto auto 1fr; gap: 1.6vw; }
+
+  header { display: flex; align-items: baseline; justify-content: space-between; }
+  header h1 { font-size: 2.4vw; font-weight: 700; letter-spacing: .02em; }
+  header h1 span { color: var(--text-secondary); font-weight: 500; }
+  .clock { font-size: 2.4vw; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .meta { font-size: 1.05vw; color: var(--text-secondary); text-align: right; margin-top: .3vw; }
+  .meta.stale { color: var(--warning); }
+
+  .tiles { display: grid; grid-template-columns: 1.25fr 1fr 1fr 1fr; gap: 1.4vw; }
+  .tile { background: var(--surface-1); border-radius: .8vw; padding: 1.4vw 1.6vw; }
+  .tile .label { font-size: 1.15vw; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .06em; }
+  .tile .value { font-size: 4.2vw; font-weight: 700; line-height: 1.1; margin-top: .5vw; font-variant-numeric: tabular-nums; }
+  .tile .value small { font-size: 2vw; color: var(--text-secondary); font-weight: 500; }
+  .tile .sub { font-size: 1.2vw; color: var(--text-secondary); margin-top: .5vw; }
+  .bar { height: .9vw; background: var(--track); border-radius: .45vw; margin-top: .9vw; overflow: hidden; }
+  .bar > i { display: block; height: 100%; background: var(--good); border-radius: .45vw; }
+
+  .bottom { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.4vw; min-height: 0; }
+  .panel { background: var(--surface-1); border-radius: .8vw; padding: 1.4vw 1.6vw; min-height: 0;
+    display: flex; flex-direction: column; }
+  .panel h2 { font-size: 1.4vw; font-weight: 600; margin-bottom: 1vw; }
+  .panel h2 span { color: var(--text-secondary); font-weight: 400; }
+
+  .routes { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2vw; row-gap: .2vw; flex: 1; align-content: start; }
+  .route { display: grid; grid-template-columns: 5.6vw 1fr 6.6vw; align-items: center; gap: .8vw; padding: .45vw 0; }
+  .route .name { font-size: 1.6vw; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .route .track { height: 1.1vw; background: var(--track); border-radius: .55vw; overflow: hidden; }
+  .route .track > i { display: block; height: 100%; background: var(--series-1); border-radius: .55vw; }
+  .route.done .track > i { background: var(--good); }
+  .route .count { font-size: 1.35vw; text-align: right; font-variant-numeric: tabular-nums; }
+  .route .count b { font-weight: 700; }
+  .route.done .count::after { content: " ✓"; color: var(--good); }
+  .legend-note { font-size: 1vw; color: var(--text-secondary); margin-top: .6vw; }
+
+  .chart { flex: 1; min-height: 0; }
+  .chart svg { width: 100%; height: 100%; display: block; }
+  .chart text { fill: var(--text-secondary); font-family: inherit; }
+  .chart .v { fill: var(--text-primary); font-weight: 600; }
+
+  .demo { position: fixed; right: 1vw; bottom: .8vw; font-size: .9vw; color: var(--warning);
+    border: 1px solid var(--warning); border-radius: .3vw; padding: .15vw .5vw; }
+  .error { position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
+    font-size: 2vw; color: var(--text-secondary); background: var(--surface-0); }
+</style>
+</head>
+<body>
+<div class="screen">
+  <header>
+    <div>
+      <h1>SAFG <span>· Today's Deliveries</span></h1>
+      <div class="meta" id="date" style="text-align:left"></div>
+    </div>
+    <div>
+      <div class="clock" id="clock"></div>
+      <div class="meta" id="synced"></div>
+    </div>
+  </header>
+
+  <section class="tiles">
+    <div class="tile">
+      <div class="label">Shipped today</div>
+      <div class="value" id="shipped">–</div>
+      <div class="bar"><i id="shippedBar" style="width:0"></i></div>
+      <div class="sub" id="shippedSub"></div>
+    </div>
+    <div class="tile">
+      <div class="label">Today's order value</div>
+      <div class="value" id="todayAmt">–</div>
+      <div class="sub" id="todaySub"></div>
+    </div>
+    <div class="tile">
+      <div class="label" id="nextLabel">Next delivery day</div>
+      <div class="value" id="nextOrders">–</div>
+      <div class="sub" id="nextSub"></div>
+    </div>
+    <div class="tile">
+      <div class="label">Delivered this month</div>
+      <div class="value" id="mtd">–</div>
+      <div class="sub" id="mtdSub"></div>
+    </div>
+  </section>
+
+  <section class="bottom">
+    <div class="panel">
+      <h2>Routes today <span>· orders shipped / on the route</span></h2>
+      <div class="routes" id="routes"></div>
+      <div class="legend-note">✓ = every order on the route has shipped</div>
+    </div>
+    <div class="panel">
+      <h2>Order value delivered <span>· last 14 delivery days (today so far)</span></h2>
+      <div class="chart" id="chart"></div>
+    </div>
+  </section>
+</div>
+<div class="demo" id="demo" hidden>DEMO DATA</div>
+<div class="error" id="error">Reconnecting…</div>
+
+<script>
+  var TZ = 'America/New_York';
+  function $(id) { return document.getElementById(id); }
+  function money(n) {
+    if (n >= 1e6) return '$' + (n / 1e6).toFixed(2) + 'M';
+    if (n >= 1e4) return '$' + (n / 1e3).toFixed(1) + 'K';
+    return '$' + Math.round(n).toLocaleString('en-US');
+  }
+  function dayName(iso, opts) {
+    var p = iso.split('-');
+    return new Date(+p[0], +p[1] - 1, +p[2], 12).toLocaleDateString('en-US', opts);
+  }
+  function tick() {
+    var now = new Date();
+    $('clock').textContent = now.toLocaleTimeString('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' });
+    $('date').textContent = now.toLocaleDateString('en-US', { timeZone: TZ, weekday: 'long', month: 'long', day: 'numeric' });
+  }
+
+  function render(d) {
+    $('demo').hidden = !d.demo;
+
+    var del = d.deliveries, pct = del.orders ? del.shipped / del.orders : 0;
+    $('shipped').innerHTML = del.shipped + ' <small>of ' + del.orders + '</small>';
+    $('shippedBar').style.width = Math.round(pct * 100) + '%';
+    $('shippedSub').textContent = Math.round(pct * 100) + '% of today’s orders out the door';
+
+    $('todayAmt').textContent = money(del.amount);
+    $('todaySub').textContent = d.entered.orders + ' new orders entered today · ' + money(d.entered.amount);
+
+    if (d.next) {
+      $('nextLabel').textContent = 'Next: ' + dayName(d.next.ship_date, { weekday: 'long' });
+      $('nextOrders').innerHTML = d.next.orders + ' <small>orders</small>';
+      $('nextSub').textContent = money(d.next.amount) + ' booked so far';
+    } else {
+      $('nextOrders').textContent = '0';
+      $('nextSub').textContent = 'Nothing booked yet';
+    }
+
+    var m = d.mtd;
+    $('mtd').textContent = money(m.this_month);
+    if (m.last_month_same_point > 0) {
+      var ch = (m.this_month / m.last_month_same_point - 1) * 100;
+      var arrow = ch >= 0 ? '▲ up ' : '▼ down ';
+      $('mtdSub').textContent = arrow + Math.abs(ch).toFixed(0) + '% vs same point last month';
+    } else { $('mtdSub').textContent = ''; }
+
+    // routes
+    var html = '';
+    d.routes.forEach(function (r) {
+      var p = r.orders ? r.shipped / r.orders : 0;
+      var done = r.orders > 0 && r.shipped >= r.orders;
+      html += '<div class="route' + (done ? ' done' : '') + '">' +
+        '<div class="name">' + r.route.replace(/</g, '&lt;') + '</div>' +
+        '<div class="track"><i style="width:' + Math.round(p * 100) + '%"></i></div>' +
+        '<div class="count"><b>' + r.shipped + '</b> / ' + r.orders + '</div></div>';
+    });
+    $('routes').innerHTML = html || '<div class="legend-note">No deliveries scheduled today.</div>';
+
+    drawChart(d.daily);
+
+    var mins = d.syncedAt ? Math.round((Date.now() - new Date(d.syncedAt.replace(' ', 'T')).getTime()) / 60000) : null;
+    var stale = d.stale || (mins !== null && mins > 45);
+    $('synced').className = 'meta' + (stale ? ' stale' : '');
+    $('synced').textContent = mins === null ? '' : (stale ? '⚠ Data may be out of date · ' : '') +
+      'NetSuite data as of ' + (mins < 1 ? 'just now' : mins + ' min ago');
+  }
+
+  function drawChart(rows) {
+    var el = $('chart');
+    var W = el.clientWidth, H = el.clientHeight;
+    if (!W || !H || !rows.length) { el.innerHTML = ''; return; }
+    var fs = Math.max(10, W * 0.028);           // label font size
+    var top = fs * 1.6, bottom = fs * 2.4, left = 2, right = 2;
+    var max = Math.max.apply(null, rows.map(function (r) { return r.amount; })) || 1;
+    var n = rows.length, slot = (W - left - right) / n, bw = Math.max(4, slot - 4); // 4px gap between bars
+    var ph = H - top - bottom, r = Math.min(4, bw / 2);
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Order value shipped per day, last 14 shipping days">';
+    s += '<line x1="0" x2="' + W + '" y1="' + (top + ph) + '" y2="' + (top + ph) + '" stroke="#383838" stroke-width="1"/>';
+    rows.forEach(function (row, i) {
+      var h = Math.max(1, (row.amount / max) * ph), x = left + i * slot + 2, y = top + ph - h;
+      // rounded top corners only, anchored flat to the baseline
+      s += '<path fill="var(--series-1)" d="M' + x + ',' + (top + ph) + 'V' + (y + r) +
+        'Q' + x + ',' + y + ' ' + (x + r) + ',' + y + 'H' + (x + bw - r) +
+        'Q' + (x + bw) + ',' + y + ' ' + (x + bw) + ',' + (y + r) + 'V' + (top + ph) + 'Z"/>';
+      var last = i === n - 1, isMax = row.amount === max;
+      if (last || isMax) {
+        var lx = last ? x + bw : x + bw / 2, anchor = last ? 'end' : 'middle';
+        s += '<text class="v" x="' + lx + '" y="' + (y - fs * 0.45) + '" font-size="' + fs + '" text-anchor="' + anchor + '">' + money(row.amount) + '</text>';
+      }
+      s += '<text x="' + (x + bw / 2) + '" y="' + (top + ph + fs * 1.3) + '" font-size="' + fs * 0.85 + '" text-anchor="middle">' +
+        dayName(row.day, { weekday: 'narrow' }) + '</text>';
+      s += '<text x="' + (x + bw / 2) + '" y="' + (top + ph + fs * 2.3) + '" font-size="' + fs * 0.8 + '" text-anchor="middle">' +
+        (+row.day.slice(8)) + '</text>';
+    });
+    el.innerHTML = s + '</svg>';
+  }
+
+  var last = null, fails = 0;
+  function load() {
+    var x = new XMLHttpRequest();
+    x.open('GET', '/api/data?t=' + Date.now());
+    x.timeout = 20000;
+    x.onload = function () {
+      if (x.status === 401) { location.reload(); return; }
+      if (x.status !== 200) return fail();
+      try { last = JSON.parse(x.responseText); } catch (e) { return fail(); }
+      fails = 0; $('error').style.display = 'none'; render(last);
+    };
+    x.onerror = x.ontimeout = fail;
+    x.send();
+  }
+  function fail() { fails++; if (!last && fails > 1) $('error').style.display = 'flex'; }
+
+  tick(); setInterval(tick, 10000);
+  load(); setInterval(load, 60000);                 // new numbers every minute
+  window.addEventListener('resize', function () { if (last) drawChart(last.daily); });
+  setTimeout(function () { location.reload(); }, 6 * 3600 * 1000); // full reload every 6h keeps the TV browser fresh
+</script>
+</body>
+</html>
