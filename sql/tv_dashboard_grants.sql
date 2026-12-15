@@ -1,0 +1,26 @@
+-- Read access for the TV app's login (tv_dashboard) on the Supabase "NetSuite Data Mirror".
+-- Run as an admin in the Supabase SQL editor. Safe to run again.
+--
+-- The app only ever selects the columns each screen needs, and the browser only gets that
+-- JSON, so costs, prices paid and amounts never reach a TV.
+--
+-- IMPORTANT: SAFG-Data-Sync's `python -m netsuite_sync setup` drops and recreates every
+-- analytics view, which wipes these grants (and the five granted on Dec 15). Run this file
+-- again after any setup run, or add the same block to SAFG-Data-Sync's schema.sql
+-- (see sql/data-sync-schema-addition.sql) so setup grants them itself.
+
+grant usage on schema analytics to tv_dashboard;
+
+-- Already granted on Dec 15 (main screen and price feed); repeated so a re-run restores them.
+grant select on analytics.sales_orders, analytics.sync_status, analytics.item_prices,
+                analytics.items, analytics.units to tv_dashboard;
+
+-- Receiving screen
+grant select on analytics.purchase_order_lines,   -- open POs: number, vendor, expected date, quantities
+                analytics.inventory_balances,     -- Putaway bin, pick bins, OS bins
+                analytics.transaction_lines,      -- when an item was last received
+                analytics.bins,                   -- empty bins for letdowns
+                analytics.return_authorizations,  -- open RMAs
+                analytics.invoice_lines,          -- RMA -> invoice -> sales order number
+                analytics.sales_order_lines       -- open demand for letdowns
+  to tv_dashboard;

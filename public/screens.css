@@ -1,0 +1,65 @@
+/* Shared look for the office screens (/receiving, ...), from Kevin's TV mockups.
+   Built at 1920x1080 and sized in vw (1px of the mockup = 1/19.2 vw), so it scales to
+   whatever the Fire Stick's browser reports. Nothing below about 1vw. */
+:root {
+  color-scheme: dark;
+  --bg: #0B1220; --panel: #131C2E; --border: #24324A;
+  --text: #F1F5F9; --muted: #A9B6C9;
+  --blue: #60A5FA; --amber: #FBBF24; --purple: #A78BFA; --red: #F87171; --green: #34D399;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: var(--bg); color: var(--text); overflow: hidden; cursor: none;
+  font-family: Inter, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+.inv { width: 100vw; height: 100vh; padding: 2.3vw 2.5vw; display: flex; flex-direction: column; gap: 1.25vw; }
+
+header { display: flex; justify-content: space-between; align-items: center; height: 3.75vw; flex: none; }
+header h1 { font-size: 2.7vw; font-weight: 800; letter-spacing: -.01em; }
+.meta { display: flex; gap: 1vw; align-items: center; font-size: 1.25vw; color: var(--muted); }
+.meta .stale { color: var(--amber); }
+
+.tiles { display: flex; gap: 1.25vw; height: 5.2vw; flex: none; }
+.tile { flex: 1; min-width: 0; background: var(--panel); border: 1px solid var(--border); border-radius: .83vw;
+  padding: .9vw 1.35vw; display: flex; flex-direction: column; justify-content: center; gap: .2vw; }
+.lbl { font-size: 1.04vw; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.big { font-size: 2.3vw; line-height: 1.05; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+.row { flex: 1; min-height: 0; display: flex; gap: 1.25vw; }
+.col { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 1.25vw; }
+section { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: .73vw; background: var(--panel);
+  border: 1px solid var(--border); border-radius: .83vw; padding: 1.15vw 1.35vw; overflow: hidden; }
+.hd { display: flex; justify-content: space-between; align-items: baseline; gap: .8vw; flex: none; }
+h2 { font-size: 1.46vw; font-weight: 700; white-space: nowrap; }
+.cnt { font-size: 1.56vw; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.note { font-size: 1.04vw; color: var(--muted); flex: none; }
+
+/* table rows */
+.g { display: grid; column-gap: 1.05vw; align-items: center; padding: .26vw .52vw; margin: 0 -.52vw;
+  border-bottom: 1px solid var(--border); font-size: 1.25vw; font-weight: 500; font-variant-numeric: tabular-nums; }
+.g > div { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g.h { padding: 0 0 .42vw 0; margin: 0; border-bottom: 2px solid var(--border); flex: none; }
+.g.h > div { font-size: 1.04vw; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.g.grn { background: rgba(52,211,153,.14); color: var(--green); }
+.g.yel { background: rgba(251,191,36,.12); color: var(--amber); }
+.g.bad { background: rgba(248,113,113,.10); color: var(--red); }
+.g.rj  { background: rgba(96,165,250,.12); color: var(--blue); }
+.g.rt  { background: rgba(167,139,250,.12); color: var(--purple); }
+.empty { font-size: 1.25vw; color: var(--muted); padding: .8vw 0; }
+
+.pill { display: inline-block; padding: .1vw .6vw; border-radius: 999px; border: 2px solid; font-size: 1.04vw;
+  font-weight: 700; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.pill.red { color: var(--red); border-color: var(--red); }
+.pill.amb { color: var(--amber); border-color: var(--amber); }
+.pill.blu { color: var(--blue); border-color: var(--blue); }
+.pill.grn { color: var(--green); border-color: var(--green); }
+.pill.gry { color: var(--muted); border-color: #4B5B75; }
+.tag { font-size: 1vw; font-weight: 700; color: var(--amber); margin-left: .5vw; text-transform: uppercase; letter-spacing: .04em; }
+
+/* lists that don't fit scroll slowly in a loop */
+.list { flex: 1; min-height: 0; overflow: hidden; position: relative; }
+.track.looping { animation: safg-loop linear infinite; }
+@keyframes safg-loop { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+.gap { height: 2.5vw; }
+
+.error { position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
+  font-size: 2vw; color: var(--muted); background: var(--bg); }

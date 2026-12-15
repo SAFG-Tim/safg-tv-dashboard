@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Receiving and letdowns</title>
+<link rel="stylesheet" href="/screens.css">
+<style>
+  .c-po  { grid-template-columns: 6.8vw minmax(0,1fr) 5.7vw; }
+  .c-put { grid-template-columns: minmax(0,1fr) 6.8vw 5.2vw 6.8vw; }
+  .c-rma { grid-template-columns: 7.3vw 7.3vw minmax(0,1fr); }
+  .c-let { grid-template-columns: minmax(0,1fr) 7.8vw 10.4vw 4.7vw 4.2vw 5.7vw 11.5vw; }
+  #letSec { flex: 0 0 auto; max-height: 38%; }
+</style>
+</head>
+<body>
+<div class="inv">
+  <header>
+    <h1>Receiving and letdowns</h1>
+    <div class="meta" id="meta"></div>
+  </header>
+
+  <div class="tiles">
+    <div class="tile"><div class="lbl">Open POs</div><div class="big" style="color:var(--blue)" id="tPo">–</div></div>
+    <div class="tile"><div class="lbl">Put-away bin waiting</div><div class="big" style="color:var(--amber)" id="tPut">–</div></div>
+    <div class="tile"><div class="lbl">RMA rejections</div><div class="big" style="color:var(--blue)" id="tRj">–</div></div>
+    <div class="tile"><div class="lbl">RMA returns</div><div class="big" style="color:var(--purple)" id="tRt">–</div></div>
+    <div class="tile"><div class="lbl">Letdowns</div><div class="big" style="color:var(--red)" id="tLet">–</div></div>
+  </div>
+
+  <div class="row">
+    <section style="flex:1">
+      <div class="hd"><h2>Receive me</h2><div class="cnt" style="color:var(--blue)" id="cPo"></div></div>
+      <div class="g h c-po"><div>PO#</div><div>Vendor</div><div>Arrival</div></div>
+      <div class="list" id="lPo"></div>
+      <div class="note">Soonest arrival first.</div>
+    </section>
+
+    <div class="col" style="flex:2.8">
+      <div class="row">
+        <section style="flex:1">
+          <div class="hd"><h2>Put me away</h2><div class="cnt" style="color:var(--amber)" id="cPut"></div></div>
+          <div class="g h c-put"><div>Item</div><div>Pref. bin</div><div>Qty</div><div>Received</div></div>
+          <div class="list" id="lPut"></div>
+          <div class="note">Green = fridge or freezer (P, Q, R bins), always on top. Then oldest first: yellow after 20 min, red after 30 min.</div>
+        </section>
+        <section style="flex:.8">
+          <div class="hd"><h2>Nobody likes us</h2><div class="cnt" id="cRma"></div></div>
+          <div class="g h c-rma"><div>SO#</div><div>RMA#</div><div>Invoice#</div></div>
+          <div class="list" id="lRma"></div>
+          <div class="note"><span style="color:var(--blue)">Blue = rejections</span> (on top) · <span style="color:var(--purple)">purple = returns</span></div>
+        </section>
+      </div>
+
+      <section id="letSec">
+        <div class="hd"><h2>You have to let me down</h2><div class="cnt" style="color:var(--red)" id="cLet"></div></div>
+        <div class="g h c-let"><div>Item</div><div>From (OS)</div><div>Move to</div><div>In bin</div><div>Par</div><div>Demand</div><div>Reason</div></div>
+        <div class="list" id="lLet"></div>
+        <div class="note">Let down when open demand for today and the next delivery day is more than the pick bin holds.</div>
+      </section>
+    </div>
+  </div>
+</div>
+<div class="error" id="error">Waiting for data…</div>
+
+<script src="/screens.js"></script>
+<script>
+(function () {
+  var e = SAFG.esc;
+  function $(id) { return document.getElementById(id); }
+  function cells(cls, rowCls, vals) {
+    var h = '<div class="g ' + cls + (rowCls ? " " + rowCls : "") + '">';
+    for (var i = 0; i < vals.length; i++) h += "<div>" + vals[i] + "</div>";
+    return h + "</div>";
+  }
+  function none(text) { return '<div class="empty">' + text + "</div>"; }
+
+  function received(r, today) {
+    if (!r.received) return "–";
+    return r.received.slice(0, 10) === today ? SAFG.clock(r.received) : SAFG.day(r.received);
+  }
+  function putClass(r) {
+    if (r.cold) return "grn";
+    if (r.ageMin == null || r.ageMin >= 30) return "bad";
+    if (r.ageMin >= 20) return "yel";
+    return "";
+  }
+
+  SAFG.start("receiving", function (d) {
+    var rj = 0, rt = 0, i, h;
+    for (i = 0; i < d.rmas.length; i++) (d.rmas[i].kind === "rejection" ? rj++ : rt++);
+
+    $("tPo").textContent = $("cPo").textContent = d.pos.length;
+    $("tPut").textContent = $("cPut").textContent = d.putaway.length;
+    $("tRj").textContent = rj;
+    $("tRt").textContent = rt;
+    $("tLet").textContent = $("cLet").textContent = d.letdowns.length;
+    $("cRma").innerHTML = '<span style="color:var(--blue)">' + rj + ' rej.</span> · <span style="color:var(--purple)">' + rt + " ret.</span>";
+
+    h = "";
+    for (i = 0; i < d.pos.length; i++) {
+      var p = d.pos[i];
+      h += cells("c-po", "", [e(p.po), e(p.vendor) + (p.partial ? '<span class="tag">Partial</span>' : ""), e(SAFG.day(p.arrival))]);
+    }
+    SAFG.fill($("lPo"), h || none("Nothing waiting to be received."));
+
+    h = "";
+    for (i = 0; i < d.putaway.length; i++) {
+      var r = d.putaway[i];
+      h += cells("c-put", putClass(r), [e(r.item), e(r.bin || "–"), e(SAFG.qty(r.qty)), e(received(r, d.today))]);
+    }
+    SAFG.fill($("lPut"), h || none("The put-away bin is empty."));
+
+    h = "";
+    for (i = 0; i < d.rmas.length; i++) {
+      var m = d.rmas[i];
+      h += cells("c-rma", m.kind === "rejection" ? "rj" : "rt", [e(m.so || "–"), e(m.rma), e(m.invoice || "–")]);
+    }
+    SAFG.fill($("lRma"), h || none("No open returns."));
+
+    h = "";
+    for (i = 0; i < d.letdowns.length; i++) {
+      var l = d.letdowns[i];
+      h += cells("c-let", "bad", [e(l.item), e(l.from), e(l.moveTo || "–") + (l.toEmpty ? " (empty)" : ""),
+        e(SAFG.qty(l.inBin)), e(l.par == null ? "–" : SAFG.qty(l.par)), e(SAFG.qty(l.demand)),
+        '<span class="pill red">Demand &gt; bin</span>']);
+    }
+    SAFG.fill($("lLet"), h || none("No letdowns needed right now."), 3);
+  });
+})();
+</script>
+</body>
+</html>
