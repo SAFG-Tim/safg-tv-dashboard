@@ -1,0 +1,1533 @@
+{
+ "note": "Demo price feed: real Base Price (level 1) prices for active produce items, pulled from the NetSuite mirror on 2026-12-15. Used only when DATABASE_URL is not set.",
+ "as_of": "2026-12-15T17:25:36Z",
+ "level": "base",
+ "items": [
+  {
+   "id": 1908,
+   "name": "Baran Leaf for Sushi - 1000ct",
+   "unit": "Case",
+   "unit_abbr": "CS",
+   "price": 2.83
+  },
+  {
+   "id": 1934,
+   "name": "Onion (Spanish, Yellow) - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 0.87
+  },
+  {
+   "id": 1935,
+   "name": "Red Onion - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 1.33
+  },
+  {
+   "id": 2235,
+   "name": "Galangal Powder - Peacock - 3oz",
+   "unit": "CS of 24",
+   "unit_abbr": "CS of 24",
+   "price": 60
+  },
+  {
+   "id": 3243,
+   "name": "Galangal Powder - Asian Boy - 3.5oz Btl",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 5
+  },
+  {
+   "id": 3244,
+   "name": "Galangal Powder - Bike Peddler - 3oz",
+   "unit": "CS of 24",
+   "unit_abbr": "CS of 24",
+   "price": 60
+  },
+  {
+   "id": 3589,
+   "name": "Galangal Powder - Cock - 3.5 oz",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 2.08333
+  },
+  {
+   "id": 3795,
+   "name": "Am Okra - LB",
+   "unit": "CS /13LB",
+   "unit_abbr": "CS /13LB",
+   "price": 54.85
+  },
+  {
+   "id": 3799,
+   "name": "Bitter Melon - LB",
+   "unit": "CS /35LB",
+   "unit_abbr": "CS /35LB",
+   "price": 105
+  },
+  {
+   "id": 4371,
+   "name": "Kabocha Squash - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 0.85
+  },
+  {
+   "id": 4970,
+   "name": "Artichoke Hearts - Supremo Italiano - 5# Can",
+   "unit": "CS of 6",
+   "unit_abbr": "CS of 6",
+   "price": 99.65
+  },
+  {
+   "id": 4974,
+   "name": "Roasted Red Peppers - #10 Can",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 12.73333
+  },
+  {
+   "id": 5126,
+   "name": "Young Coconut - 9 ct Case",
+   "unit": "Case",
+   "unit_abbr": "CS",
+   "price": 44
+  },
+  {
+   "id": 5129,
+   "name": "Lemon (Yellow) - 115ct. 5129",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 0.65
+  },
+  {
+   "id": 5138,
+   "name": "Cantaloupe - EA [9]",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 2.85
+  },
+  {
+   "id": 5142,
+   "name": "Strawberry(Clamshell) - 1lb pack",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 8.5
+  },
+  {
+   "id": 5150,
+   "name": "Shiso Leaf (Green) - 100ct",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 16.58
+  },
+  {
+   "id": 5151,
+   "name": "Button Mushroom (Medium) - 10 lb Case",
+   "unit": "Case",
+   "unit_abbr": "CS",
+   "price": 32.9
+  },
+  {
+   "id": 5152,
+   "name": "Bunapi Mushroom(White) - 3.5oz",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 2.8
+  },
+  {
+   "id": 5154,
+   "name": "Honshimeji Mushroom - Brown - 5.3oz",
+   "unit": "CS of 24",
+   "unit_abbr": "CS of 24",
+   "price": 64.44
+  },
+  {
+   "id": 5157,
+   "name": "Oyster Mushroom - 5 lb Case",
+   "unit": "Case",
+   "unit_abbr": "CS",
+   "price": 34.25
+  },
+  {
+   "id": 5161,
+   "name": "Cremini Mushroom - 5 lb Case",
+   "unit": "Case",
+   "unit_abbr": "CS",
+   "price": 24
+  },
+  {
+   "id": 5162,
+   "name": "Oyster Mushroom - 3 lb Case",
+   "unit": "Case",
+   "unit_abbr": "CS",
+   "price": 32.88
+  },
+  {
+   "id": 5163,
+   "name": "Portobello Mushroom - 5 lb Case",
+   "unit": "Case",
+   "unit_abbr": "CS",
+   "price": 21.95
+  },
+  {
+   "id": 5164,
+   "name": "Shiitake Mushroom - 3 lb Case",
+   "unit": "Case",
+   "unit_abbr": "CS",
+   "price": 20.55
+  },
+  {
+   "id": 5170,
+   "name": "Bamboo Shoot (Vacuum Sealed) - 10.5oz",
+   "unit": "CS of 20",
+   "unit_abbr": "CS of 20",
+   "price": 79.45
+  },
+  {
+   "id": 5171,
+   "name": "Peeled Garlic - 5 LB Jar",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 25
+  },
+  {
+   "id": 5173,
+   "name": "Peeled Shallot - 5 LB Jar/Bag",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 22.1
+  },
+  {
+   "id": 5177,
+   "name": "Romaine Hearts - 3 count",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 5.2
+  },
+  {
+   "id": 5179,
+   "name": "Baby Arugula - 3 lb Case",
+   "unit": "Case",
+   "unit_abbr": "CS",
+   "price": 31.65
+  },
+  {
+   "id": 5180,
+   "name": "Baby Spinach - 3 LB Case",
+   "unit": "Case",
+   "unit_abbr": "CS",
+   "price": 32
+  },
+  {
+   "id": 5181,
+   "name": "Cauliflower - EA",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 6
+  },
+  {
+   "id": 5182,
+   "name": "Iceberg Lettuce - EA",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 2.95
+  },
+  {
+   "id": 5184,
+   "name": "Mesclun Mix (Mix Green) - 3 lb",
+   "unit": "Case",
+   "unit_abbr": "CS",
+   "price": 15
+  },
+  {
+   "id": 5187,
+   "name": "Edamame (Frozen) - Evergreen - 14oz",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 2.4125
+  },
+  {
+   "id": 5192,
+   "name": "Shredded Frozen Coconut - Chang - 8oz",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 4.9165
+  },
+  {
+   "id": 5198,
+   "name": "Frozen Chestnut (Peeled) - Hunsty -16oz",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 9
+  },
+  {
+   "id": 5200,
+   "name": "Galangal (Frozen) - CTF (Three Deer) - 8oz",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 2.5
+  },
+  {
+   "id": 5202,
+   "name": "Green Peas (Frozen) - 2.5lb",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 4.25
+  },
+  {
+   "id": 5203,
+   "name": "BANANA Leaf (Frozen) - Deer - 16oz",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 2.6
+  },
+  {
+   "id": 5205,
+   "name": "Green Peas & Carrot (Frozen) - 2.5lb",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 4.13
+  },
+  {
+   "id": 5563,
+   "name": "Asian Pear (24ct) -  EA",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 3.5
+  },
+  {
+   "id": 5566,
+   "name": "Asian Pear (12ct) -  EA",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 5.2
+  },
+  {
+   "id": 5569,
+   "name": "Asian Pear - 9ct",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 5.8
+  },
+  {
+   "id": 5575,
+   "name": "Frozen Scraped Coconut - Asian Best/Food Hut - 8oz",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 3.14806
+  },
+  {
+   "id": 5596,
+   "name": "Burdock - LB (22)",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 3.65
+  },
+  {
+   "id": 5597,
+   "name": "Am Celery - Bn",
+   "unit": "Bunch",
+   "unit_abbr": "BN",
+   "price": 2.64
+  },
+  {
+   "id": 5598,
+   "name": "Watercress - 24 BN Case",
+   "unit": "CS /24BN",
+   "unit_abbr": "CS /24BN",
+   "price": 56
+  },
+  {
+   "id": 5601,
+   "name": "Am Basil - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 12.47
+  },
+  {
+   "id": 5602,
+   "name": "Oregano - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 21.9
+  },
+  {
+   "id": 5606,
+   "name": "Maitake Mushroom - 3.5oz",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 4
+  },
+  {
+   "id": 5611,
+   "name": "Fingerling Potato - 10 lb",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 2.229
+  },
+  {
+   "id": 5628,
+   "name": "Frozen Sweet Plantain - Sabor Nuestro - 4x5 lb Case",
+   "unit": "CS of 4",
+   "unit_abbr": "CS of 4",
+   "price": 48.15
+  },
+  {
+   "id": 5629,
+   "name": "Serrano Pepper (Green) - 5 LB bag",
+   "unit": "CS /5LB",
+   "unit_abbr": "CS /5LB",
+   "price": 10.71
+  },
+  {
+   "id": 5631,
+   "name": "Long Red (Holland) Pepper - LB, [6.6]",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 10.7
+  },
+  {
+   "id": 5632,
+   "name": "Dill - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 9
+  },
+  {
+   "id": 5636,
+   "name": "Long Green Pepper - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 4.22
+  },
+  {
+   "id": 5637,
+   "name": "Chive Bud - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 9
+  },
+  {
+   "id": 5638,
+   "name": "Shishito Pepper - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 12.5
+  },
+  {
+   "id": 5640,
+   "name": "Yellow Chive - LB",
+   "unit": "CS /10LB",
+   "unit_abbr": "CS /10LB",
+   "price": 108
+  },
+  {
+   "id": 5641,
+   "name": "Pea Shoot - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 8
+  },
+  {
+   "id": 5642,
+   "name": "Sugar Snap Peas - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 7.7
+  },
+  {
+   "id": 5645,
+   "name": "Thyme - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 21.25
+  },
+  {
+   "id": 5647,
+   "name": "Mini Bok Choy - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 3.2
+  },
+  {
+   "id": 5648,
+   "name": "Shanghai Shoot - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 2.75
+  },
+  {
+   "id": 5650,
+   "name": "Chrysanthemum Leaf (TONG HO) - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 2.7
+  },
+  {
+   "id": 5651,
+   "name": "Celery Root - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 2.5
+  },
+  {
+   "id": 5652,
+   "name": "Japanese Mountain Potato (Wai San) - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 5.45
+  },
+  {
+   "id": 5653,
+   "name": "Long Bean - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 3.15
+  },
+  {
+   "id": 5654,
+   "name": "Fennel - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 2.7
+  },
+  {
+   "id": 5655,
+   "name": "Beets (Red) - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 0.85
+  },
+  {
+   "id": 5656,
+   "name": "Turnip - LB",
+   "unit": "CS /25LB",
+   "unit_abbr": "CS /25LB",
+   "price": 41.42
+  },
+  {
+   "id": 5658,
+   "name": "Chive - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 2.7
+  },
+  {
+   "id": 5659,
+   "name": "Chinese Broccoli SHOOT - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 3
+  },
+  {
+   "id": 5660,
+   "name": "Green Papaya - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 1.55
+  },
+  {
+   "id": 5661,
+   "name": "Turmeric (Fresh) - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 8.33
+  },
+  {
+   "id": 5662,
+   "name": "Green Bird Chili - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 8.35
+  },
+  {
+   "id": 5663,
+   "name": "Ginger - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 1.79
+  },
+  {
+   "id": 5666,
+   "name": "Lotus Root - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 3.55567
+  },
+  {
+   "id": 5667,
+   "name": "Baby Bok Choy - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 2
+  },
+  {
+   "id": 5668,
+   "name": "Chinese Broccoli - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 2.9
+  },
+  {
+   "id": 5669,
+   "name": "Thai Eggplant - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 5.2
+  },
+  {
+   "id": 5670,
+   "name": "Eggplant (Chinese/Japanese) - LB  5670",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 3.3
+  },
+  {
+   "id": 5672,
+   "name": "Jalapeno - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 2
+  },
+  {
+   "id": 5673,
+   "name": "Taro Root - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 1.45
+  },
+  {
+   "id": 5674,
+   "name": "Napa Cabbage - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 1.1
+  },
+  {
+   "id": 5675,
+   "name": "Tomatillos - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 2.8
+  },
+  {
+   "id": 5678,
+   "name": "Corn - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 2.4
+  },
+  {
+   "id": 5679,
+   "name": "Banana - LB",
+   "unit": "CS /40LB",
+   "unit_abbr": "CS /40LB",
+   "price": 43.84
+  },
+  {
+   "id": 5680,
+   "name": "Japanese Sweet Potato (Satsumaimo) - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 2.9
+  },
+  {
+   "id": 5681,
+   "name": "Sweet Potato - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 1.6
+  },
+  {
+   "id": 5682,
+   "name": "Shallot - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 1.75
+  },
+  {
+   "id": 5683,
+   "name": "Butternut Squash - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 0.9
+  },
+  {
+   "id": 5684,
+   "name": "White Onion - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 1.67
+  },
+  {
+   "id": 5685,
+   "name": "Yukon Gold A Potato - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 1.85
+  },
+  {
+   "id": 5691,
+   "name": "Cilantro - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 5.5
+  },
+  {
+   "id": 5692,
+   "name": "Curry Leaves - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 25
+  },
+  {
+   "id": 5693,
+   "name": "Lime Leaf (Fresh) - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 50.6
+  },
+  {
+   "id": 5694,
+   "name": "SOY Bean Sprout - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 1.417
+  },
+  {
+   "id": 5695,
+   "name": "Mint - 1 LB Case",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 8.05
+  },
+  {
+   "id": 5696,
+   "name": "Green Bell Pepper - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 2.6
+  },
+  {
+   "id": 5697,
+   "name": "Yellow Squash - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 1.8
+  },
+  {
+   "id": 5698,
+   "name": "Zucchini - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 1.67
+  },
+  {
+   "id": 5699,
+   "name": "Red Bell Pepper - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 1.8584
+  },
+  {
+   "id": 5700,
+   "name": "Parsnip - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 1.598
+  },
+  {
+   "id": 5701,
+   "name": "Tomato 5x6 - LB",
+   "unit": "CS /25LB",
+   "unit_abbr": "CS /25LB",
+   "price": 92.5
+  },
+  {
+   "id": 5702,
+   "name": "Plum Tomato - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 4.7
+  },
+  {
+   "id": 5703,
+   "name": "Galangal (Fresh) - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 9.25
+  },
+  {
+   "id": 5706,
+   "name": "Garlic (Whole) - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 4.2
+  },
+  {
+   "id": 5707,
+   "name": "Purple Sweet Potato (Okinawan) - LB",
+   "unit": "CS /30LB",
+   "unit_abbr": "CS /30LB",
+   "price": 156.67
+  },
+  {
+   "id": 5708,
+   "name": "Shanghai Bok Choy - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 2.5
+  },
+  {
+   "id": 5709,
+   "name": "Yu Choy - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 2.75
+  },
+  {
+   "id": 5710,
+   "name": "Water Spinach - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 5.2
+  },
+  {
+   "id": 5714,
+   "name": "Vidalia Onion - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 1.3
+  },
+  {
+   "id": 5715,
+   "name": "Daikon - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 1.25
+  },
+  {
+   "id": 5717,
+   "name": "Potato - Idaho 100ct - LB [50]",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 1.1
+  },
+  {
+   "id": 5718,
+   "name": "Red Bliss Potato (A) - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 0.9426
+  },
+  {
+   "id": 5719,
+   "name": "Carrot - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 0.75
+  },
+  {
+   "id": 5724,
+   "name": "Tarragon - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 24
+  },
+  {
+   "id": 5750,
+   "name": "Peeled Tomato (Whole) - Isabella - #10 Can",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 6.3
+  },
+  {
+   "id": 5751,
+   "name": "Diced Tomato - Isabella - #10 Can",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 6.75
+  },
+  {
+   "id": 5753,
+   "name": "Crushed Tomato - CQ - #10 Can",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 8.06333
+  },
+  {
+   "id": 5755,
+   "name": "Grape Tomato - EA",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 5.28
+  },
+  {
+   "id": 5856,
+   "name": "English Cucumber (Seedless)- EA",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 2.2
+  },
+  {
+   "id": 5857,
+   "name": "King Oyster Mushroom - LB  5857",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 4.2
+  },
+  {
+   "id": 5858,
+   "name": "Red Bell Pepper (Holland) - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 6.67
+  },
+  {
+   "id": 5859,
+   "name": "Scallion - BN",
+   "unit": "BN",
+   "unit_abbr": "BN",
+   "price": 1
+  },
+  {
+   "id": 5862,
+   "name": "Bean Sprout, Mung - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 1.25
+  },
+  {
+   "id": 5863,
+   "name": "Snow Pea - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 8
+  },
+  {
+   "id": 5864,
+   "name": "Persian Cucumber - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 3.95
+  },
+  {
+   "id": 5865,
+   "name": "Yu Choy Shoot - LB",
+   "unit": "CS /25LB",
+   "unit_abbr": "CS /25LB",
+   "price": 76.67
+  },
+  {
+   "id": 5866,
+   "name": "Brussel Sprouts - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 2.7332
+  },
+  {
+   "id": 5867,
+   "name": "Kohlrabi - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 1.7
+  },
+  {
+   "id": 5869,
+   "name": "Parsley (Flat Leaf) - LB 5869",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 6.5
+  },
+  {
+   "id": 5871,
+   "name": "Banana Blossom - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 3.65
+  },
+  {
+   "id": 5872,
+   "name": "Flat Cabbage - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 1
+  },
+  {
+   "id": 5956,
+   "name": "Chinese Shiitake Mushroom w/ Stem - LB",
+   "unit": "CS /11LB",
+   "unit_abbr": "CS /11LB",
+   "price": 70
+  },
+  {
+   "id": 6180,
+   "name": "Kiwi - EA",
+   "unit": "CS of 45",
+   "unit_abbr": "CS of 45",
+   "price": 108.75
+  },
+  {
+   "id": 6200,
+   "name": "Yellow Champagne Mango - 14s",
+   "unit": "CS of 14",
+   "unit_abbr": "CS of 14",
+   "price": 26.37
+  },
+  {
+   "id": 6205,
+   "name": "Fuji Apple [72]",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 1.2
+  },
+  {
+   "id": 6211,
+   "name": "Grapefruit - 48",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 1.25
+  },
+  {
+   "id": 6265,
+   "name": "Durian Meat (Frozen) - Elephant - 14oz Box",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 19.45
+  },
+  {
+   "id": 6293,
+   "name": "Pomelo [8]",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 9.35
+  },
+  {
+   "id": 6335,
+   "name": "Green Lime - 175ct",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 0.6
+  },
+  {
+   "id": 6409,
+   "name": "Grated Coconut (Thai) - Asian Best- 16oz",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 5.6425
+  },
+  {
+   "id": 6417,
+   "name": "Sliced Lemon Grass (Frozen) - Peacock - 14oz",
+   "unit": "CS of 40",
+   "unit_abbr": "CS of 40",
+   "price": 91.67
+  },
+  {
+   "id": 6419,
+   "name": "Green Leaf Lettuce - EA",
+   "unit": "CS of 24",
+   "unit_abbr": "CS of 24",
+   "price": 50
+  },
+  {
+   "id": 6510,
+   "name": "Mitsuba - BN",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 3.33
+  },
+  {
+   "id": 6525,
+   "name": "Ripe Papaya (L) - 12s",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 5.28
+  },
+  {
+   "id": 6581,
+   "name": "BANANA Leaf (Frozen) - Chang - 16oz",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 2.389
+  },
+  {
+   "id": 6602,
+   "name": "Green Apple (Granny Smith) - 72",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 1.44
+  },
+  {
+   "id": 6627,
+   "name": "Lotus Leaf - Peony - 16oz (10ct)",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 6.66667
+  },
+  {
+   "id": 6663,
+   "name": "Pomelo [6]",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 10.5
+  },
+  {
+   "id": 6712,
+   "name": "Mizuna - BN",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 6.75
+  },
+  {
+   "id": 6728,
+   "name": "Pandan Leaf - Chang - 7oz",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 3.47222
+  },
+  {
+   "id": 6775,
+   "name": "Betel Leaf (Paan) - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 18.35
+  },
+  {
+   "id": 6799,
+   "name": "Baby Mustard Green - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 1.7
+  },
+  {
+   "id": 6802,
+   "name": "Asparagus - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 10.8
+  },
+  {
+   "id": 6886,
+   "name": "Yucca - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 1.4455
+  },
+  {
+   "id": 6906,
+   "name": "Kirby Cucumber - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 2.0685
+  },
+  {
+   "id": 7060,
+   "name": "Asparagus Pencil - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 7.579
+  },
+  {
+   "id": 7065,
+   "name": "Watermelon (45s) - EA",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 18
+  },
+  {
+   "id": 7096,
+   "name": "Honey Dew - EA [6]",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 8
+  },
+  {
+   "id": 7147,
+   "name": "String Beans - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 5.8
+  },
+  {
+   "id": 7265,
+   "name": "Red Cabbage - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 0.8
+  },
+  {
+   "id": 8222,
+   "name": "Peeled Soy Bean (Frozen) - Hunsty - 16oz",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 3.4
+  },
+  {
+   "id": 8311,
+   "name": "Peeled Soy Bean (Frozen) - Wel-Pac - 16oz",
+   "unit": "CS of 20",
+   "unit_abbr": "CS of 20",
+   "price": 80
+  },
+  {
+   "id": 8369,
+   "name": "Orange (Navel) - 56ct",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 1.37
+  },
+  {
+   "id": 9128,
+   "name": "French Fries 3/8 - 6x5 lb Case",
+   "unit": "Case",
+   "unit_abbr": "CS",
+   "price": 47.08
+  },
+  {
+   "id": 9129,
+   "name": "French Fries 3/8\" Cut (Seasoned) - 6x4.5 lb Case",
+   "unit": "Case",
+   "unit_abbr": "CS",
+   "price": 72.88
+  },
+  {
+   "id": 9722,
+   "name": "Yucca (Frozen) - Sabor Nuestro - 6x5 lb Case",
+   "unit": "Case",
+   "unit_abbr": "CS",
+   "price": 68.74
+  },
+  {
+   "id": 9732,
+   "name": "Galangal(Frozen)- Wangderm-8oz",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 1.7
+  },
+  {
+   "id": 9779,
+   "name": "Seaweed Salad (Spicy) - Azuma - 4x4.4lb",
+   "unit": "CS of 4",
+   "unit_abbr": "CS of 4",
+   "price": 155
+  },
+  {
+   "id": 9826,
+   "name": "Raspberry - EA",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 3.95
+  },
+  {
+   "id": 9833,
+   "name": "Dried Porcini Mushroom - Belaria - 1lb",
+   "unit": "PACK",
+   "unit_abbr": "PACK",
+   "price": 45.83
+  },
+  {
+   "id": 9837,
+   "name": "Frozen Green Plantains (Tostones) - 3lb",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 8.2
+  },
+  {
+   "id": 9850,
+   "name": "Cabbage Green- LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 0.9
+  },
+  {
+   "id": 9851,
+   "name": "Jalapeno - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 3.45
+  },
+  {
+   "id": 9860,
+   "name": "BAMBOO Leaf (Frozen) - Sasanoha -100sht",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 5.85
+  },
+  {
+   "id": 9970,
+   "name": "Spinach (Chinese Flat) - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 4.1
+  },
+  {
+   "id": 9971,
+   "name": "Viet Mint (Rau Ram) - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 14.58
+  },
+  {
+   "id": 10105,
+   "name": "Calamansi - Manila Gold - 12oz",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 6.3
+  },
+  {
+   "id": 10111,
+   "name": "Lime Leaf (Frozen) -16oz",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 53.42
+  },
+  {
+   "id": 10163,
+   "name": "Blueberry (L) - 18oz",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 10.8
+  },
+  {
+   "id": 10167,
+   "name": "Myoga - 2 ct / Pack",
+   "unit": "PACK",
+   "unit_abbr": "PACK",
+   "price": 15.83
+  },
+  {
+   "id": 10271,
+   "name": "Cut Corn - Frozen - Endico - 2.5lb",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 13.62
+  },
+  {
+   "id": 10292,
+   "name": "Wei-Chuan Brand Straw Mushroom 15 oz",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 0.16042
+  },
+  {
+   "id": 10333,
+   "name": "Saw leaf (Ngo Gai) - Culantro - ~0.7lb/bag",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 6.67
+  },
+  {
+   "id": 10338,
+   "name": "Caulilini - LB",
+   "unit": "CS /25LB",
+   "unit_abbr": "CS /25LB",
+   "price": 58.75
+  },
+  {
+   "id": 10344,
+   "name": "Red Grapes - 3lb Clamshell",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 13.25
+  },
+  {
+   "id": 10359,
+   "name": "Eddo Root (Small Taro) - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 2.66679
+  },
+  {
+   "id": 10363,
+   "name": "Perilla Leaf (Sesame Leaf)- 100x10pcs Case",
+   "unit": "Case of 100",
+   "unit_abbr": "CS of 100",
+   "price": 218
+  },
+  {
+   "id": 10385,
+   "name": "BANANA Leaf 25cm (Round & Frozen) - Nguyen Gia - 30x16oz Case",
+   "unit": "Case",
+   "unit_abbr": "CS",
+   "price": 86.67
+  },
+  {
+   "id": 10411,
+   "name": "Bamboo Shoot (Vacuum Sealed) - 1 lb",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 3.767
+  },
+  {
+   "id": 10443,
+   "name": "Leeks - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 2.9
+  },
+  {
+   "id": 10474,
+   "name": "Beefsteak Tomato - LB",
+   "unit": "CS /15LB",
+   "unit_abbr": "CS /15LB",
+   "price": 32.89
+  },
+  {
+   "id": 10486,
+   "name": "Lily Bulb (Dried) - 16oz",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 5.42
+  },
+  {
+   "id": 10508,
+   "name": "Honshimeji Mushroom - Brown- 3.5oz",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 2.79667
+  },
+  {
+   "id": 10533,
+   "name": "Pandan Leaf - Wang Derm - 4oz",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 1.5
+  },
+  {
+   "id": 10534,
+   "name": "Avocado - 48s",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 2.2
+  },
+  {
+   "id": 10537,
+   "name": "Big Mustard Green - LB",
+   "unit": "CS /30LB",
+   "unit_abbr": "CS /30LB",
+   "price": 78.08
+  },
+  {
+   "id": 10554,
+   "name": "Kale - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 2.05
+  },
+  {
+   "id": 10620,
+   "name": "Krachai (Sliced -Frozen)- Asian Best - 8oz",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 3.44917
+  },
+  {
+   "id": 10641,
+   "name": "Asian Pear & Ginger Sparkling Water - Moshi -12x12oz Case",
+   "unit": "Case",
+   "unit_abbr": "CS",
+   "price": 22.5
+  },
+  {
+   "id": 10693,
+   "name": "Bamboo Leaf (Dried) - Crown - 12oz",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 9.5834
+  },
+  {
+   "id": 10721,
+   "name": "BANANA Leaf (Frozen) - Sarangani - 16oz",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 2.5332
+  },
+  {
+   "id": 10740,
+   "name": "Galangal (Frozen) - Chang - 8oz",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 2.5
+  },
+  {
+   "id": 10747,
+   "name": "Banana Leaf (Frozen) - Salamat -16oz",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 2
+  },
+  {
+   "id": 10751,
+   "name": "Frozen Grated Ube - Rosan - 16oz",
+   "unit": "CS of 30",
+   "unit_abbr": "CS of 30",
+   "price": 155
+  },
+  {
+   "id": 10754,
+   "name": "Durian Meat (Frozen) - Asian Boy - 14oz Box",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 15.27767
+  },
+  {
+   "id": 10759,
+   "name": "Galangal Flower (Frozen- Torch Ginger Flower) - Chang - 3pcs (~1 lb)",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 9.5
+  },
+  {
+   "id": 10790,
+   "name": "Thai Basil - LB",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 17.5
+  },
+  {
+   "id": 10797,
+   "name": "Water Spinach- LB, [25]",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 6.3
+  },
+  {
+   "id": 10832,
+   "name": "Cucumber - LB [50]",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 1.5
+  },
+  {
+   "id": 10834,
+   "name": "White Onion - LB, [25]",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 16.8496
+  },
+  {
+   "id": 11150,
+   "name": "Grated Coconut(Frozen) - Rosan - 16oz",
+   "unit": "CS of 30",
+   "unit_abbr": "CS of 30",
+   "price": 150
+  },
+  {
+   "id": 11480,
+   "name": "Pandan Leaf - Wei-Chuan - 7oz",
+   "unit": "Each",
+   "unit_abbr": "EA",
+   "price": 2.25
+  },
+  {
+   "id": 11908,
+   "name": "Thai Basil (local)- 1 LB pack",
+   "unit": "LB",
+   "unit_abbr": "LB",
+   "price": 16.67
+  }
+ ]
+}

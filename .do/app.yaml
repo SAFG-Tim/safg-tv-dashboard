@@ -1,7 +1,7 @@
 # DigitalOcean App Platform spec.
 # Create the app from the GitHub repo in the DO console, or with:
 #   doctl apps create --spec .do/app.yaml
-# Then set the two secrets (DATABASE_URL, DASHBOARD_KEY) under Settings > Environment Variables.
+# Then set the secrets (DATABASE_URL, DASHBOARD_KEY, PRICE_FEED_KEY) under Settings > Environment Variables.
 name: safg-tv-dashboard
 region: nyc
 services:
@@ -24,6 +24,10 @@ services:
         type: SECRET
         value: "set-in-console"
       - key: DASHBOARD_KEY
+        scope: RUN_TIME
+        type: SECRET
+        value: "set-in-console"
+      - key: PRICE_FEED_KEY
         scope: RUN_TIME
         type: SECRET
         value: "set-in-console"

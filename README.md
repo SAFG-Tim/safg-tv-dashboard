@@ -87,3 +87,25 @@ Use the TV's own on/off timer, or Fully Kiosk's *Screen Off Timer* / scheduled w
 - **Chart:** order value of shipped orders per delivery day. Today's bar fills in as the day goes.
 - Data is NetSuite via the mirror, up to ~15 minutes behind. The corner turns yellow if the
   mirror hasn't synced in 45 minutes.
+
+## Price feed for the website
+
+`GET /api/prices?items=5691,5641,5859` with header `X-Price-Key: <PRICE_FEED_KEY>` returns the
+listed items (NetSuite internal IDs, at most 300) in the order asked, with the **Base Price**
+level only:
+
+```json
+{"level":"base","currency":"USD","as_of":"...","demo":false,"stale":false,
+ "items":[{"id":5691,"name":"Cilantro - LB","unit":"LB","unit_abbr":"LB","price":5.5}],
+ "missing":[99999]}
+```
+
+- It has its own key (`PRICE_FEED_KEY`), separate from the TV key. If that variable isn't set,
+  the feed is off (503). The TV pages and `/api/data` still need the TV cookie.
+- Only `level=base` is allowed (NetSuite price level 1). Cost, stock and customer prices are
+  never returned. Inactive items come back under `missing`.
+- Prices are cached for 5 minutes. If the database is unreachable, the last good copy is served
+  with `"stale": true`.
+- Without `DATABASE_URL` it serves `data/demo-prices.json`: real Base prices for about 220
+  produce items, pulled from the mirror on 2026-12-15.
+- The WordPress plugin that uses it is in `wordpress/safg-price-list/`.
