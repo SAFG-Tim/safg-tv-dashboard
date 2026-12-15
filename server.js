@@ -6,6 +6,8 @@
 //                  If not set, the app runs in DEMO mode with sample numbers.
 //   DASHBOARD_KEY  Secret key. Open  https://<host>/?key=<DASHBOARD_KEY>  once on a device;
 //                  it sets a cookie, so after that the plain URL works on that device.
+//   PRICE_FEED_KEY Secret for the price feed (/api/prices), sent by the website in the
+//                  X-Price-Key header. If not set, the price feed is switched off (503).
 //   PORT           Set by DigitalOcean App Platform (default 8080).
 
 const express = require("express");
@@ -14,6 +16,7 @@ const path = require("path");
 
 const PORT = process.env.PORT || 8080;
 const KEY = process.env.DASHBOARD_KEY || "";
+const PRICE_KEY = process.env.PRICE_FEED_KEY || "";
 const DB_URL = process.env.DATABASE_URL || "";
 const TZ = "America/New_York";
 const CACHE_MS = 60 * 1000;
@@ -47,6 +50,94 @@ function readCookie(req, name) {
   return null;
 }
 app.get("/healthz", (_req, res) => res.type("text").send("ok"));
+
+// ---------- price feed for the website's price list (own key, no cookie) ----------
+// GET /api/prices?items=5691,5641,5859[&level=base]   header  X-Price-Key: <PRICE_FEED_KEY>
+// Returns the listed items, in the order asked, with one public price level only.
+// Never returns cost, stock, customer prices or anything else.
+const PRICE_LEVELS = { base: 1 }; // the only level the website may show (NetSuite "Base Price")
+const PRICE_CACHE_MS = 5 * 60 * 1000;
+const MAX_PRICE_ITEMS = 300;
+const priceCache = {}; // level -> { at, asOf, byId: Map }
+
+function cleanName(name, id) {
+  // Some NetSuite names end with the internal ID ("Parsley (Flat Leaf) - LB 5869"); drop it.
+  return String(name || "").replace(new RegExp("\\s+" + id + "\\s*$"), "").trim();
+}
+
+async function loadPrices(level) {
+  let rows, asOf;
+  if (!pool) {
+    const demo = require("./data/demo-prices.json");
+    rows = demo.items;
+    asOf = demo.as_of;
+  } else {
+    const r = await pool.query(
+      `select p.item_id::bigint as id, i.item_name as name, u.unit_name as unit,
+              u.abbreviation as unit_abbr, p.unit_price::float as price
+       from analytics.item_prices p
+       join analytics.items i on i.item_id = p.item_id
+       left join analytics.units u on u.unit_id = p.sale_unit_id
+       where p.price_level_id = $1 and p.quantity_break = 1 and p.unit_price > 0
+         and not coalesce(i.is_inactive, false)`,
+      [PRICE_LEVELS[level]]
+    );
+    rows = r.rows;
+    const f = await pool.query(`select max(last_success_at) as t from analytics.sync_status`);
+    asOf = f.rows[0] && f.rows[0].t ? new Date(f.rows[0].t).toISOString() : new Date().toISOString();
+  }
+  const byId = new Map();
+  for (const x of rows) {
+    const id = Number(x.id);
+    byId.set(id, {
+      id,
+      name: cleanName(x.name, id),
+      unit: x.unit || "",
+      unit_abbr: x.unit_abbr || "",
+      price: Math.round(Number(x.price) * 10000) / 10000,
+    });
+  }
+  return { at: Date.now(), asOf, byId };
+}
+
+app.get("/api/prices", async (req, res) => {
+  res.set("Cache-Control", "no-store");
+  if (!PRICE_KEY) return res.status(503).json({ error: "Price feed is not switched on" });
+  if (!safeEqual(req.get("x-price-key") || "", PRICE_KEY)) {
+    return res.status(401).json({ error: "Wrong or missing price feed key" });
+  }
+  const level = String(req.query.level || "base").toLowerCase();
+  if (!PRICE_LEVELS[level]) return res.status(400).json({ error: "Unknown price level" });
+
+  const ids = [];
+  for (const part of String(req.query.items || "").split(",")) {
+    const t = part.trim();
+    if (!t) continue;
+    if (!/^\d{1,9}$/.test(t)) return res.status(400).json({ error: "Item IDs must be numbers" });
+    const n = Number(t);
+    if (!ids.includes(n)) ids.push(n);
+  }
+  if (!ids.length) return res.status(400).json({ error: "Give items=<NetSuite internal IDs>" });
+  if (ids.length > MAX_PRICE_ITEMS) {
+    return res.status(400).json({ error: `At most ${MAX_PRICE_ITEMS} items per request` });
+  }
+
+  let c = priceCache[level];
+  let stale = false;
+  try {
+    if (!c || Date.now() - c.at > PRICE_CACHE_MS) {
+      c = priceCache[level] = await loadPrices(level);
+    }
+  } catch (e) {
+    console.error("price feed error:", e.message);
+    if (!c) return res.status(500).json({ error: "Could not load prices" });
+    stale = true; // keep serving the last good copy
+  }
+  const items = [];
+  const missing = [];
+  for (const id of ids) (c.byId.has(id) ? items : missing).push(c.byId.get(id) || id);
+  res.json({ level, currency: "USD", as_of: c.asOf, demo: !pool, stale, items, missing });
+});
 
 app.use((req, res, next) => {
   if (!KEY) return next(); // no key configured: open (only for local testing)

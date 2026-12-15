@@ -22,6 +22,8 @@ stay up all day, and never show a login screen.
 | `server.js` | Auth (key → cookie), SQL queries, `/api/data` JSON (60s cache), `/healthz`, demo data |
 | `public/index.html` | The whole UI: CSS, markup, and vanilla JS. Polls `/api/data` every 60s |
 | `.do/app.yaml` | DigitalOcean App Platform spec |
+| `data/demo-prices.json` | Real Base prices (Dec 15, 2026) served by `/api/prices` in demo mode |
+| `wordpress/safg-price-list/` | WordPress plugin: `[safg_price_list]` and `[safg_price]` shortcodes that read `/api/prices` |
 | `README.md` | Human setup: deploy steps, Supabase read-only role, Fire Stick setup |
 
 ## Environment variables
@@ -31,6 +33,8 @@ stay up all day, and never show a login screen.
   **demo data** and shows a "DEMO DATA" tag. That's intended, for testing screens.
 - `DASHBOARD_KEY`: shared secret. A TV opens `/?key=<KEY>` once, gets an HttpOnly cookie
   (`tvkey`, 1 year), and is redirected to `/`. If it's unset, the app is open to anyone (local dev only).
+- `PRICE_FEED_KEY`: secret for the website's price feed (`/api/prices`), sent by the WordPress
+  plugin in the `X-Price-Key` header. Unset means the feed is off (503).
 - `PORT`: set by DigitalOcean (default 8080).
 
 Never commit secrets. Never put the key or connection string in code, the README, or commits.
@@ -87,6 +91,9 @@ Mirror" / "SAFG Data") with `data_guide`, `describe_table` and `run_sql` tools. 
 - The page reloads itself every 6 hours to avoid WebView memory creep. Data refreshes every
   60 seconds, and the server caches for 60 seconds, so many TVs make one DB hit a minute.
 - `/healthz` must stay unauthenticated (DigitalOcean's health check uses it).
+- `/api/prices` sits before the cookie middleware and checks its own key. It must only ever
+  return the Base price level (`PRICE_LEVELS` in `server.js`); never add cost, stock or
+  customer-specific prices to it, because its output is shown on the public website.
 
 ## Working on it
 
