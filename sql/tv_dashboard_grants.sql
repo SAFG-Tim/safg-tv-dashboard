@@ -38,3 +38,12 @@ grant select on analytics.inventory_numbers,         -- lot numbers
                 analytics.rfsmart_pick_transactions, -- picked quantities, staging time
                 analytics.item_locations             -- available quantity for short lines
   to tv_dashboard;
+
+-- Logistics screen. Everything else it reads is granted above. Samsara proof of delivery
+-- only exists once the POD sync is deployed, so grant it only when the view is there.
+DO $$
+BEGIN
+  IF to_regclass('analytics.delivery_pod_stops') IS NOT NULL THEN
+    GRANT SELECT ON analytics.delivery_pod_stops TO tv_dashboard;
+  END IF;
+END $$;

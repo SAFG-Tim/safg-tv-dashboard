@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deliveries</title>
+<link rel="stylesheet" href="/screens.css">
+<style>
+  body { background: #06070A; }
+  .board { width: 100vw; height: 100vh; box-sizing: border-box; padding: 1.15vw 1.46vw .94vw; background: #06070A; color: #E8EAED;
+    font-family: "JetBrains Mono", ui-monospace, Menlo, "DejaVu Sans Mono", "Droid Sans Mono", monospace;
+    display: flex; flex-direction: column; gap: .73vw; overflow: hidden; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 1.67vw; height: 3.75vw; flex: none; }
+  .brand { display: flex; align-items: center; gap: 1.04vw; }
+  .brand svg { width: 2.7vw; height: 2.7vw; }
+  .brand h1 { margin: 0; font-size: 2.5vw; line-height: 1; font-weight: 800; letter-spacing: .12em; color: #FFC72C; }
+  .brand .sub { font-size: .83vw; letter-spacing: .2em; color: #8A919B; margin-top: .21vw; }
+  .counts { display: flex; align-items: center; gap: .63vw; }
+  .ct { display: flex; flex-direction: column; align-items: center; padding: .31vw .94vw; background: #101318; border-radius: .31vw; min-width: 5.4vw; }
+  .ct b { font-size: 1.56vw; font-weight: 800; line-height: 1.1; }
+  .ct span { font-size: .63vw; letter-spacing: .16em; color: #8A919B; }
+  .clock { display: flex; flex-direction: column; align-items: flex-end; margin-left: 1.04vw; }
+  .clock b { font-size: 2.5vw; font-weight: 700; line-height: 1; color: #FFF; }
+  .clock span { font-size: .83vw; letter-spacing: .16em; color: #8A919B; }
+  .cols { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .63vw; }
+  .bcol { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .bh { display: flex; align-items: flex-end; height: 2.08vw; border-bottom: 2px solid #FFC72C; font-size: .68vw; font-weight: 700; letter-spacing: .16em; color: #8A919B; flex: none; }
+  .bh span { padding: 0 .31vw .31vw; box-sizing: border-box; }
+  .bh em { font-style: normal; color: #FFC72C; font-size: .94vw; letter-spacing: .06em; }
+  .w1 { width: 53%; } .w2 { width: 12%; } .w3 { width: 35%; }
+  .bcol .list { flex: 1; }
+  .br { display: flex; height: 2.14vw; line-height: 2.14vw; font-size: 1.25vw; background: #101318; border-bottom: 1px solid #06070A; }
+  .br:nth-child(even) { background: #0C0E12; }
+  .br.first { border-top: 2px solid #3A404B; }
+  .br > div { padding: 0 .31vw; box-sizing: border-box; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .br .cu { font-weight: 600; color: #FFC72C; text-transform: uppercase; }
+  .br .rt { color: #C9CED6; }
+  .br .st { font-weight: 700; }
+  .k-delivered { color: #3DDC84; } .k-road { color: #FFC72C; } .k-loading { color: #5AB0FF; }
+  .k-notout { color: #B8BEC6; } .k-late, .k-issue { color: #FF5A4E; }
+  .blink { animation: blink 1.1s steps(2, start) infinite; }
+  @keyframes blink { to { visibility: hidden; } }
+  .foot { display: flex; justify-content: space-between; align-items: center; font-size: .68vw; letter-spacing: .14em; color: #8A919B; flex: none; }
+  .foot .legend { display: flex; gap: .94vw; }
+  .foot .meta { font-size: .68vw; gap: .6vw; }
+  .foot .meta .pill { font-size: .63vw; }
+  .empty { color: #8A919B; font-size: 1.04vw; padding: .8vw .31vw; }
+</style>
+</head>
+<body>
+<div class="board">
+  <div class="top">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#FFC72C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"></path><path d="M14 10h4l3 3v3h-7"></path><circle cx="7" cy="17.5" r="1.8"></circle><circle cx="17" cy="17.5" r="1.8"></circle></svg>
+      <div><h1>DELIVERIES</h1><div class="sub">SAFG LOGISTICS · TODAY'S ROUTES</div></div>
+    </div>
+    <div class="counts">
+      <div class="ct"><b id="nAll">–</b><span>STOPS</span></div>
+      <div class="ct"><b id="nDel" style="color:#3DDC84">–</b><span>DELIVERED</span></div>
+      <div class="ct"><b id="nGo" style="color:#FFC72C">–</b><span>TO GO</span></div>
+      <div class="ct"><b id="nIss" style="color:#FF5A4E">–</b><span>ISSUES</span></div>
+      <div class="clock"><b id="clk">--:--</b><span id="dt"></span></div>
+    </div>
+  </div>
+  <div class="cols" id="cols"></div>
+  <div class="foot">
+    <span class="meta" id="meta"></span>
+    <span class="legend"><span style="color:#E8EAED" id="etaKey">10-3:15PM = 10 STOPS AHEAD, ETA 3:15PM</span><span class="k-delivered">■ DELIVERED</span><span class="k-road">■ ON THE ROAD</span><span class="k-loading">■ LOADING</span><span class="k-notout">■ NOT OUT</span><span class="k-issue">■ LATE / REJ / RTN</span></span>
+  </div>
+</div>
+<div class="error" id="error">Waiting for data…</div>
+
+<script src="/screens.js"></script>
+<script>
+(function () {
+  var e = SAFG.esc;
+  function $(id) { return document.getElementById(id); }
+  function tick() {
+    var now = new Date();
+    $("clk").textContent = now.toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", hour12: false });
+    $("dt").textContent = now.toLocaleDateString("en-US", { timeZone: "America/New_York", weekday: "short", month: "short", day: "numeric" }).toUpperCase();
+  }
+  tick(); setInterval(tick, 1000);
+
+  function status(r) {
+    if (r.eta) return r.ahead + "-" + SAFG.clock(r.eta).replace(" ", "");
+    return r.status;
+  }
+  var built = false, lists = [], heads = [];
+  function build() {
+    var h = "";
+    for (var i = 0; i < 4; i++) {
+      h += '<div class="bcol"><div class="bh"><span class="w1">CUSTOMER <em id="hd' + i + '"></em></span><span class="w2">RTE</span><span class="w3">STOPS–ETA</span></div>' +
+           '<div class="list" id="ls' + i + '"></div></div>';
+    }
+    $("cols").innerHTML = h;
+    for (i = 0; i < 4; i++) { lists.push($("ls" + i)); heads.push($("hd" + i)); }
+    built = true;
+  }
+
+  SAFG.start("logistics", function (d) {
+    if (!built) build();
+    var rows = d.stops, n = rows.length, del = 0, iss = 0, i, c;
+    for (i = 0; i < n; i++) {
+      if (rows[i].kind === "delivered") del++;
+      else if (rows[i].kind === "issue" || rows[i].kind === "late") iss++;
+    }
+    $("nAll").textContent = n; $("nDel").textContent = d.podLive ? del : "–";
+    $("nGo").textContent = n - del - iss; $("nIss").textContent = iss;
+    $("etaKey").style.display = d.podLive ? "" : "none";
+
+    var per = Math.ceil(n / 4) || 1;
+    for (c = 0; c < 4; c++) {
+      var part = rows.slice(c * per, c * per + per), h = "";
+      for (i = 0; i < part.length; i++) {
+        var r = part[i], first = i > 0 && r.customer.charAt(0).toUpperCase() !== part[i - 1].customer.charAt(0).toUpperCase();
+        h += '<div class="br' + (first ? " first" : "") + '"><div class="w1 cu">' + e(r.customer) + '</div><div class="w2 rt">' + e(r.route) +
+             '</div><div class="w3 st"><span class="k-' + r.kind + (r.kind === "late" ? " blink" : "") + '">' + e(status(r)) + "</span></div></div>";
+      }
+      heads[c].textContent = part.length ? part[0].customer.charAt(0).toUpperCase() + "–" + part[part.length - 1].customer.charAt(0).toUpperCase() : "";
+      SAFG.fill(lists[c], h || (c === 0 ? '<div class="empty">No deliveries today.</div>' : ""), 2);
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -246,6 +246,7 @@ const SCREENS = {
   fulfillment: require("./screens/fulfillment"),
   inventory: require("./screens/inventory"),
   sales: require("./screens/sales"),
+  logistics: require("./screens/logistics"),
 };
 const screenCache = {}; // name -> { at, data }
 

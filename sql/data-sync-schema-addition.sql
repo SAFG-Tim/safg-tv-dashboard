@@ -13,7 +13,7 @@ BEGIN
                     analytics.rfsmart_pick_tasks, analytics.rfsmart_pick_task_lines,
                     analytics.rfsmart_packed_boxes, analytics.employees, analytics.customers,
                     analytics.inventory_numbers, analytics.rfsmart_pick_transactions,
-                    analytics.item_locations
+                    analytics.item_locations, analytics.delivery_pod_stops
       TO tv_dashboard;
   END IF;
 END $$;
