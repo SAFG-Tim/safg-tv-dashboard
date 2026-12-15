@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventory</title>
+<link rel="stylesheet" href="/screens.css">
+<style>
+  .c-iss { grid-template-columns: 12vw minmax(0,1.2fr) minmax(0,1fr); }
+  .c-psh { grid-template-columns: minmax(0,1.3fr) 5.2vw 5.2vw 6.25vw minmax(0,1fr); }
+  .c-stg { grid-template-columns: minmax(0,1fr) minmax(0,1.3fr) 4.2vw 5.7vw; }
+  .c-sho { grid-template-columns: 6.8vw 6.25vw minmax(0,1fr) 5.7vw 6.25vw 6.8vw; }
+  .c-prd { grid-template-columns: minmax(0,1fr) 11vw 6vw 6.25vw 4.7vw; }
+  .rt-al { text-align: right; }
+  .red { color: var(--red); }
+  .hd .ok { color: var(--green); }
+</style>
+</head>
+<body>
+<div class="inv">
+  <header>
+    <h1>Inventory</h1>
+    <div class="meta" id="meta"></div>
+  </header>
+
+  <div class="tiles">
+    <div class="tile"><div class="lbl">Item issues</div><div class="big" id="tIss">–</div></div>
+    <div class="tile"><div class="lbl">Picked short · recount</div><div class="big" id="tPsh">–</div></div>
+    <div class="tile"><div class="lbl">Staging bins not empty</div><div class="big" id="tStg">–</div></div>
+    <div class="tile"><div class="lbl">Open SOs with shorts</div><div class="big" id="tSho">–</div></div>
+    <div class="tile"><div class="lbl">Produce to check</div><div class="big" id="tPrd">–</div></div>
+  </div>
+
+  <div class="row">
+    <section style="flex:1">
+      <div class="hd"><h2>Item issues</h2><div class="cnt" id="cIss"></div></div>
+      <div class="g h c-iss"><div>Lot</div><div>Item</div><div>Issue</div></div>
+      <div class="list" id="lIss"></div>
+      <div class="note">Decimal quantity on a non-weight item, one lot on two items, or a lot not starting PO or RT.</div>
+    </section>
+    <section style="flex:1.35">
+      <div class="hd"><h2>Picked short · recount</h2><div class="cnt" id="cPsh"></div></div>
+      <div class="g h c-psh"><div>Item</div><div class="rt-al">Ordered</div><div class="rt-al">Picked</div><div class="rt-al">Committed</div><div>SO# · bin</div></div>
+      <div class="list" id="lPsh"></div>
+      <div class="note" id="nPsh">Today's orders. Updates once a day at 5 AM.</div>
+    </section>
+    <section style="flex:1.1">
+      <div class="hd"><h2>Staging bins</h2><div class="cnt" id="cStg"></div></div>
+      <div class="g h c-stg"><div>Bin</div><div>Item</div><div class="rt-al">Qty</div><div>In bin</div></div>
+      <div class="list" id="lStg"></div>
+      <div class="note">Should be empty. Red = in the bin a day or more.</div>
+    </section>
+  </div>
+
+  <div class="row">
+    <section style="flex:1.35">
+      <div class="hd"><h2>Open sales orders · shorts</h2><div class="cnt" id="cSho"></div></div>
+      <div class="g h c-sho"><div>SO#</div><div>Ship date</div><div>Item</div><div class="rt-al">Ordered</div><div class="rt-al">Available</div><div class="rt-al">Committed</div></div>
+      <div class="list" id="lSho"></div>
+      <div class="note">Backordered lines on open orders shipping today or later.</div>
+    </section>
+    <section style="flex:1">
+      <div class="hd"><h2>Produce · in fridge 2+ days</h2><div class="cnt" id="cPrd"></div></div>
+      <div class="g h c-prd"><div>Item</div><div>Lot</div><div>Bin</div><div>Days in</div><div class="rt-al">Qty</div></div>
+      <div class="list" id="lPrd"></div>
+      <div class="note">Fridge bins, oldest first. Received date from the lot number.</div>
+    </section>
+  </div>
+</div>
+<div class="error" id="error">Waiting for data…</div>
+
+<script src="/screens.js"></script>
+<script>
+(function () {
+  var e = SAFG.esc, q = SAFG.qty;
+  function $(id) { return document.getElementById(id); }
+  function cells(cls, rowCls, vals) {
+    var h = '<div class="g ' + cls + (rowCls ? " " + rowCls : "") + '">';
+    for (var i = 0; i < vals.length; i++) h += "<div" + (vals[i].r ? ' class="rt-al"' : "") + ">" + (vals[i].r ? vals[i].v : vals[i]) + "</div>";
+    return h + "</div>";
+  }
+  function R(v) { return { r: true, v: v }; }
+  function none(text) { return '<div class="empty">' + text + "</div>"; }
+  function tile(id, n) { var t = $(id); t.textContent = n; t.style.color = n > 0 ? "var(--red)" : "var(--green)"; }
+  function when(iso, today) { return !iso ? "–" : iso.slice(0, 10) === today ? SAFG.clock(iso) : SAFG.day(iso); }
+  var ISSUE = { decimal: ["Decimal qty", "red"], shared: ["Lot on 2 items", "amb"], lot: ["Bad lot #", "amb"] };
+
+  SAFG.start("inventory", function (d) {
+    var i, h, r, x;
+    tile("tIss", d.issues.length); $("cIss").textContent = d.issues.length;
+    tile("tPsh", d.pickedShort.length); $("cPsh").textContent = d.pickedShort.length;
+    tile("tStg", d.staging.length);
+    $("cStg").innerHTML = d.staging.length ? '<span class="red">Not empty</span>' : '<span class="ok">Empty</span>';
+    tile("tSho", d.shorts.length); $("cSho").textContent = d.shorts.length;
+    tile("tPrd", d.produce.length); $("cPrd").textContent = d.produce.length;
+
+    h = "";
+    for (i = 0; i < d.issues.length; i++) {
+      r = d.issues[i]; x = ISSUE[r.issue] || ["Check", "gry"];
+      h += cells("c-iss", "", [e(r.lot || "–"), e(r.item), '<span class="pill ' + x[1] + '">' + x[0] + "</span>"]);
+    }
+    SAFG.fill($("lIss"), h || none("No item or lot problems."));
+
+    h = "";
+    for (i = 0; i < d.pickedShort.length; i++) {
+      r = d.pickedShort[i];
+      h += cells("c-psh", "", [e(r.item), R(q(r.ordered)), R('<span class="red">' + q(r.picked) + "</span>"), R(q(r.committed)),
+        e(r.so + (r.bin ? " · " + r.bin : ""))]);
+    }
+    SAFG.fill($("lPsh"), h || none("Nothing picked short today."));
+    $("nPsh").textContent = "Today's orders. Updates once a day at 5 AM" + (d.pickedShortAt ? " (last " + SAFG.clock(d.pickedShortAt) + ")." : ".");
+
+    h = "";
+    for (i = 0; i < d.staging.length; i++) {
+      r = d.staging[i];
+      h += cells("c-stg", "", [e(r.bin), e(r.item), R(q(r.qty)),
+        '<span class="' + (r.old ? "red" : "") + '">' + e(when(r.since, d.today)) + "</span>"]);
+    }
+    SAFG.fill($("lStg"), h || none("Both staging bins are empty."));
+
+    h = "";
+    for (i = 0; i < d.shorts.length; i++) {
+      r = d.shorts[i];
+      h += cells("c-sho", "bad", [e(r.so), e(SAFG.day(r.shipDate)), e(r.item), R(q(r.ordered)), R(q(r.available)), R(q(r.committed))]);
+    }
+    SAFG.fill($("lSho"), h || none("No open order lines are short."));
+
+    h = "";
+    for (i = 0; i < d.produce.length; i++) {
+      r = d.produce[i];
+      h += cells("c-prd", "", [e(r.item), e(r.lot), e(r.bin),
+        '<span class="pill ' + (r.days >= 4 ? "red" : "amb") + '">' + r.days + (r.days === 1 ? " day" : " days") + "</span>", R(q(r.qty))]);
+    }
+    SAFG.fill($("lPrd"), h || none("No produce in the fridge 2+ days."));
+  });
+})();
+</script>
+</body>
+</html>

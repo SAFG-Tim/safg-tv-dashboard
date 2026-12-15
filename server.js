@@ -244,6 +244,7 @@ app.get("/api/data", async (_req, res) => {
 const SCREENS = {
   receiving: require("./screens/receiving"),
   fulfillment: require("./screens/fulfillment"),
+  inventory: require("./screens/inventory"),
 };
 const screenCache = {}; // name -> { at, data }
 

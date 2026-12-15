@@ -32,3 +32,9 @@ grant select on analytics.rfsmart_pick_tasks,       -- batched orders: batch, pi
                 analytics.employees,                -- picker names
                 analytics.customers                 -- customer names
   to tv_dashboard;
+
+-- Inventory screen (item_locations: the app reads only quantity_available, never average_cost)
+grant select on analytics.inventory_numbers,         -- lot numbers
+                analytics.rfsmart_pick_transactions, -- picked quantities, staging time
+                analytics.item_locations             -- available quantity for short lines
+  to tv_dashboard;

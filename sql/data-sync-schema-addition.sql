@@ -11,7 +11,9 @@ BEGIN
                     analytics.transaction_lines, analytics.bins, analytics.return_authorizations,
                     analytics.invoice_lines, analytics.sales_order_lines,
                     analytics.rfsmart_pick_tasks, analytics.rfsmart_pick_task_lines,
-                    analytics.rfsmart_packed_boxes, analytics.employees, analytics.customers
+                    analytics.rfsmart_packed_boxes, analytics.employees, analytics.customers,
+                    analytics.inventory_numbers, analytics.rfsmart_pick_transactions,
+                    analytics.item_locations
       TO tv_dashboard;
   END IF;
 END $$;
