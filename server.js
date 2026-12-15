@@ -243,6 +243,7 @@ app.get("/api/data", async (_req, res) => {
 // in public/<name>.html that polls /api/screen/<name> every 60s.
 const SCREENS = {
   receiving: require("./screens/receiving"),
+  fulfillment: require("./screens/fulfillment"),
 };
 const screenCache = {}; // name -> { at, data }
 

@@ -23,6 +23,11 @@
     if (n == null) return "–";
     return String(Math.round(Number(n) * 100) / 100);
   };
+  // "Dakeem Mcmichael" -> "Dakeem M."
+  S.shortName = function (n) {
+    var p = String(n || "").trim().split(/\s+/);
+    return p.length > 1 ? p[0] + " " + p[p.length - 1].charAt(0) + "." : p[0] || "–";
+  };
   S.nyTime = function (d) {
     return d.toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" });
   };

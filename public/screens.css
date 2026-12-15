@@ -53,6 +53,7 @@ h2 { font-size: 1.46vw; font-weight: 700; white-space: nowrap; }
 .pill.blu { color: var(--blue); border-color: var(--blue); }
 .pill.grn { color: var(--green); border-color: var(--green); }
 .pill.gry { color: var(--muted); border-color: #4B5B75; }
+.pill.vio { color: var(--purple); border-color: var(--purple); }
 .tag { font-size: 1vw; font-weight: 700; color: var(--amber); margin-left: .5vw; text-transform: uppercase; letter-spacing: .04em; }
 
 /* lists that don't fit scroll slowly in a loop */

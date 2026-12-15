@@ -24,3 +24,11 @@ grant select on analytics.purchase_order_lines,   -- open POs: number, vendor, e
                 analytics.invoice_lines,          -- RMA -> invoice -> sales order number
                 analytics.sales_order_lines       -- open demand for letdowns
   to tv_dashboard;
+
+-- Fulfillment screen (customers: the app reads only the name, never balances or credit)
+grant select on analytics.rfsmart_pick_tasks,       -- batched orders: batch, picker, batched time
+                analytics.rfsmart_pick_task_lines,  -- which order each pick task is for
+                analytics.rfsmart_packed_boxes,     -- packed = drops off the list
+                analytics.employees,                -- picker names
+                analytics.customers                 -- customer names
+  to tv_dashboard;

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fulfillment</title>
+<link rel="stylesheet" href="/screens.css">
+<style>
+  .tiles { height: 6.25vw; }
+  .big { font-size: 2.7vw; }
+  .c-bat { grid-template-columns: 7.3vw minmax(0,1fr) 5.2vw 7.8vw 15.6vw; }
+  .c-lrg { grid-template-columns: 8.9vw minmax(0,1fr) 8.3vw; }
+  .c-pik { grid-template-columns: 8.9vw 8.3vw minmax(0,1fr); }
+  .c-frs { grid-template-columns: 7.8vw minmax(0,1fr) 10.4vw; }
+  .g.vip { background: rgba(52,211,153,.14); color: var(--green); }
+  .late { color: var(--red); }
+</style>
+</head>
+<body>
+<div class="inv">
+  <header>
+    <h1>Fulfillment</h1>
+    <div class="meta" id="meta"></div>
+  </header>
+
+  <div class="tiles">
+    <div class="tile"><div class="lbl">Batched, open</div><div class="big" style="color:var(--amber)" id="tBat">–</div></div>
+    <div class="tile"><div class="lbl">Large orders</div><div class="big" style="color:var(--blue)" id="tLrg">–</div></div>
+    <div class="tile"><div class="lbl">Pickup and FedEx</div><div class="big" style="color:var(--blue)" id="tPik">–</div></div>
+    <div class="tile"><div class="lbl">Hor fun or bean sprouts</div><div class="big" style="color:var(--amber)" id="tFrs">–</div></div>
+  </div>
+
+  <div class="row">
+    <section style="flex:1.5">
+      <div class="hd"><h2>Batched sales orders · open</h2><div class="cnt" style="color:var(--amber)" id="cBat"></div></div>
+      <div class="g h c-bat"><div>SO#</div><div>Batched to</div><div>Batch</div><div>Batched at</div><div>SO status</div></div>
+      <div class="list" id="lBat"></div>
+      <div class="note">Open only, oldest at top. Orders drop off once packed. Red time = batched over 8 hours ago.</div>
+    </section>
+
+    <div class="col" style="flex:1">
+      <section style="flex:1">
+        <div class="hd"><h2>Large orders · $3,000+ or Baldor, Dairyland, Remarkable</h2><div class="cnt" style="color:var(--blue)" id="cLrg"></div></div>
+        <div class="g h c-lrg"><div>SO#</div><div>Customer</div><div>Ship date</div></div>
+        <div class="list" id="lLrg"></div>
+      </section>
+      <section style="flex:1">
+        <div class="hd"><h2>Pickup and FedEx orders</h2><div class="cnt" style="color:var(--blue)" id="cPik"></div></div>
+        <div class="g h c-pik"><div>SO#</div><div>Ship date</div><div>Delivery method</div></div>
+        <div class="list" id="lPik"></div>
+      </section>
+      <section style="flex:1">
+        <div class="hd"><h2>Sales orders with hor fun or bean sprouts</h2><div class="cnt" style="color:var(--amber)" id="cFrs"></div></div>
+        <div class="g h c-frs"><div>SO#</div><div>Customer</div><div>Item</div></div>
+        <div class="list" id="lFrs"></div>
+      </section>
+    </div>
+  </div>
+</div>
+<div class="error" id="error">Waiting for data…</div>
+
+<script src="/screens.js"></script>
+<script>
+(function () {
+  var e = SAFG.esc;
+  function $(id) { return document.getElementById(id); }
+  function cells(cls, rowCls, vals) {
+    var h = '<div class="g ' + cls + (rowCls ? " " + rowCls : "") + '">';
+    for (var i = 0; i < vals.length; i++) h += "<div>" + vals[i] + "</div>";
+    return h + "</div>";
+  }
+  function none(text) { return '<div class="empty">' + text + "</div>"; }
+  function when(iso, today) {
+    if (!iso) return "–";
+    return iso.slice(0, 10) === today ? SAFG.clock(iso) : SAFG.day(iso);
+  }
+  var FRESH = { "Hor fun": "amb", "Bean sprouts": "vio" };
+
+  SAFG.start("fulfillment", function (d) {
+    var i, h, r, j, tags;
+    $("tBat").textContent = d.batched.length;
+    $("cBat").textContent = d.batched.length + " open";
+    $("tLrg").textContent = $("cLrg").textContent = d.large.length;
+    $("tPik").textContent = $("cPik").textContent = d.pickup.length;
+    $("tFrs").textContent = $("cFrs").textContent = d.fresh.length;
+
+    h = "";
+    for (i = 0; i < d.batched.length; i++) {
+      r = d.batched[i];
+      h += cells("c-bat", r.vip ? "vip" : "", [e(r.so), e(SAFG.shortName(r.picker)), e(r.batch || "–"),
+        '<span class="' + (r.old && !r.vip ? "late" : "") + '">' + e(when(r.batchedAt, d.today)) + "</span>", e(r.status)]);
+    }
+    SAFG.fill($("lBat"), h || none("Every batched order is packed."));
+
+    h = "";
+    for (i = 0; i < d.large.length; i++) {
+      r = d.large[i];
+      h += cells("c-lrg", "", [e(r.so), e(r.customer), e(SAFG.day(r.shipDate))]);
+    }
+    SAFG.fill($("lLrg"), h || none("No large orders open."));
+
+    h = "";
+    for (i = 0; i < d.pickup.length; i++) {
+      r = d.pickup[i];
+      h += cells("c-pik", "", [e(r.so), e(SAFG.day(r.shipDate)),
+        '<span class="pill ' + (r.method === "FedEx" ? "vio" : "blu") + '">' + e(r.method) + "</span>"]);
+    }
+    SAFG.fill($("lPik"), h || none("No pickup or FedEx orders open."));
+
+    h = "";
+    for (i = 0; i < d.fresh.length; i++) {
+      r = d.fresh[i];
+      tags = "";
+      for (j = 0; j < r.items.length; j++) tags += '<span class="pill ' + (FRESH[r.items[j]] || "gry") + '">' + e(r.items[j]) + "</span> ";
+      h += cells("c-frs", "", [e(r.so), e(r.customer), tags]);
+    }
+    SAFG.fill($("lFrs"), h || none("No open orders with hor fun or bean sprouts."));
+  });
+})();
+</script>
+</body>
+</html>
