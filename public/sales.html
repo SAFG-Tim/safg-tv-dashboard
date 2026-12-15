@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales</title>
+<link rel="stylesheet" href="/screens.css">
+<style>
+  .tiles { height: 5.2vw; }
+  .tile .lbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .c-wat { grid-template-columns: 6.25vw minmax(0,1fr) 6.25vw 10.4vw 5.7vw 6.8vw 6.25vw; }
+  .c-lrg { grid-template-columns: 7.8vw minmax(0,1fr) 7.3vw; }
+  .c-nop { grid-template-columns: 6.25vw minmax(0,1fr) 7.3vw 5.7vw; }
+  .c-rej { grid-template-columns: 7.8vw 7.8vw minmax(0,1fr); }
+  .rt-al { text-align: right; }
+  .setup { font-size: 1.25vw; color: var(--amber); padding: .8vw 0; }
+</style>
+</head>
+<body>
+<div class="inv">
+  <header>
+    <h1>Sales</h1>
+    <div class="meta" id="meta"></div>
+  </header>
+
+  <div class="tiles">
+    <div class="tile"><div class="lbl">Special/pre-order</div><div class="big" style="color:var(--purple)" id="tWat">–</div></div>
+    <div class="tile"><div class="lbl">No vendor PO</div><div class="big" style="color:var(--red)" id="tNop">–</div></div>
+    <div class="tile"><div class="lbl">Committed</div><div class="big" style="color:var(--green)" id="tCom">–</div></div>
+    <div class="tile"><div class="lbl">Large orders</div><div class="big" style="color:var(--blue)" id="tLrg">–</div></div>
+    <div class="tile"><div class="lbl">RMA rejections</div><div class="big" style="color:var(--red)" id="tRej">–</div></div>
+    <div class="tile"><div class="lbl">JustCall answers</div><div class="big" style="color:var(--amber)" id="tAns">–</div></div>
+  </div>
+
+  <div class="row">
+    <section style="flex:1.75">
+      <div class="hd"><h2>Open sales orders · special, pre-order, DNC or under $150</h2><div class="cnt" style="color:var(--purple)" id="cWat"></div></div>
+      <div class="g h c-wat"><div>SO#</div><div>Item</div><div>Ship date</div><div>Flag</div><div class="rt-al">Ordered</div><div class="rt-al">Committed</div><div class="rt-al">Available</div></div>
+      <div class="list" id="lWat"></div>
+      <div class="note">Committed lines at the top in green. Not shipped 1 day after the ship date: yellow. 2 days: red.</div>
+    </section>
+
+    <div class="col" style="flex:1">
+      <section style="flex:none">
+        <div class="hd"><h2>Large orders</h2><div class="cnt" style="color:var(--blue)" id="cLrg"></div></div>
+        <div class="g h c-lrg"><div>SO#</div><div>Customer</div><div>Ship date</div></div>
+        <div class="list" id="lLrg" style="max-height:12vw"></div>
+      </section>
+      <section style="flex:none">
+        <div class="hd"><h2>Special / pre-order, no vendor PO</h2><div class="cnt" style="color:var(--red)" id="cNop"></div></div>
+        <div class="g h c-nop"><div>SO#</div><div>Item</div><div>Order date</div><div class="rt-al">Ordered</div></div>
+        <div class="list" id="lNop" style="max-height:9vw"></div>
+      </section>
+      <section style="flex:1">
+        <div class="hd"><h2>RMA rejections</h2><div class="cnt" style="color:var(--red)" id="cRej"></div></div>
+        <div class="g h c-rej"><div>SO#</div><div>RMA#</div><div>Invoice#</div></div>
+        <div class="list" id="lRej"></div>
+      </section>
+    </div>
+  </div>
+</div>
+<div class="error" id="error">Waiting for data…</div>
+
+<script src="/screens.js"></script>
+<script>
+(function () {
+  var e = SAFG.esc, q = SAFG.qty;
+  function $(id) { return document.getElementById(id); }
+  function R(v) { return { r: true, v: v }; }
+  function cells(cls, rowCls, vals) {
+    var h = '<div class="g ' + cls + (rowCls ? " " + rowCls : "") + '">';
+    for (var i = 0; i < vals.length; i++) h += "<div" + (vals[i].r ? ' class="rt-al"' : "") + ">" + (vals[i].r ? vals[i].v : vals[i]) + "</div>";
+    return h + "</div>";
+  }
+  function none(text) { return '<div class="empty">' + text + "</div>"; }
+  var FLAG = { "Special": "vio", "Pre-order": "grn", "Do not commit": "red" };
+  var AGE = { green: "grn", yellow: "yel", red: "bad" };
+  var SETUP = '<div class="setup">Waiting on a one-time database step (sql/tv_sales_flags.sql).</div>';
+
+  SAFG.start("sales", function (d) {
+    var i, h, r, committed = 0;
+    for (i = 0; i < d.watch.length; i++) if (d.watch[i].committed > 0) committed++;
+    $("tWat").textContent = d.setupNeeded ? "–" : d.watch.length;
+    $("cWat").textContent = d.setupNeeded ? "" : d.watch.length;
+    $("tNop").textContent = d.setupNeeded ? "–" : d.noPo.length;
+    $("cNop").textContent = d.setupNeeded ? "" : d.noPo.length;
+    $("tCom").textContent = d.setupNeeded ? "–" : committed;
+    $("tLrg").textContent = $("cLrg").textContent = d.large.length;
+    $("tRej").textContent = $("cRej").textContent = d.rejections.length;
+    $("tAns").textContent = d.answerRate == null ? "–" : Math.round(d.answerRate * 100) + "%";
+
+    h = "";
+    for (i = 0; i < d.watch.length; i++) {
+      r = d.watch[i];
+      h += cells("c-wat", AGE[r.age] || "", [e(r.so), e(r.item), e(SAFG.day(r.shipDate)),
+        '<span class="pill ' + (FLAG[r.flag] || "blu") + '">' + e(r.flag) + "</span>",
+        R(q(r.ordered)), R(q(r.committed)), R(q(r.available))]);
+    }
+    SAFG.fill($("lWat"), d.setupNeeded ? SETUP : h || none("No special, pre-order or do-not-commit lines open."));
+
+    h = "";
+    for (i = 0; i < d.large.length; i++) {
+      r = d.large[i];
+      h += cells("c-lrg", "", [e(r.so), e(r.customer), e(SAFG.day(r.shipDate))]);
+    }
+    SAFG.fill($("lLrg"), h || none("No large orders open."));
+
+    h = "";
+    for (i = 0; i < d.noPo.length; i++) {
+      r = d.noPo[i];
+      h += cells("c-nop", r.age === "red" ? "bad" : r.age === "yellow" ? "yel" : "", [e(r.so), e(r.item), e(SAFG.day(r.orderDate)), R(q(r.ordered))]);
+    }
+    SAFG.fill($("lNop"), d.setupNeeded ? SETUP : h || none("Every special and pre-order line has a vendor PO."));
+
+    h = "";
+    for (i = 0; i < d.rejections.length; i++) {
+      r = d.rejections[i];
+      h += cells("c-rej", "", [e(r.so || "–"), e(r.rma), e(r.invoice || "–")]);
+    }
+    SAFG.fill($("lRej"), h || none("No open RMA rejections."));
+  });
+})();
+</script>
+</body>
+</html>

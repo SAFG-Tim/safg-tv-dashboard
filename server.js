@@ -146,7 +146,7 @@ app.use((req, res, next) => {
       "Set-Cookie",
       `tvkey=${encodeURIComponent(KEY)}; Max-Age=31536000; Path=/; HttpOnly; Secure; SameSite=Lax`
     );
-    return res.redirect("/");
+    return res.redirect(req.path); // same screen, without the key in the address
   }
   const c = readCookie(req, "tvkey");
   if (c && safeEqual(c, KEY)) return next();
@@ -237,6 +237,50 @@ app.get("/api/data", async (_req, res) => {
     res.status(500).json({ error: "Could not load data" });
   }
 });
+
+// ---------- one URL per office screen: /receiving, ... (Kevin's TV specs) ----------
+// Each screen is a module in screens/ with load(pool, today) and demo(today), and a page
+// in public/<name>.html that polls /api/screen/<name> every 60s.
+const SCREENS = {
+  receiving: require("./screens/receiving"),
+  fulfillment: require("./screens/fulfillment"),
+  inventory: require("./screens/inventory"),
+  sales: require("./screens/sales"),
+  logistics: require("./screens/logistics"),
+};
+const screenCache = {}; // name -> { at, data }
+
+async function loadScreen(name) {
+  const s = SCREENS[name];
+  const today = nyDate();
+  const body = pool ? await s.load(pool, today) : s.demo(today);
+  let syncedAt = null;
+  if (pool) {
+    const f = await pool.query(`select max(last_success_at)::text as synced_at from analytics.sync_status`);
+    syncedAt = f.rows[0] && f.rows[0].synced_at;
+  } else {
+    syncedAt = new Date(Date.now() - 9 * 60000).toISOString();
+  }
+  return { screen: name, demo: !pool, today, ...body, syncedAt, generatedAt: new Date().toISOString() };
+}
+
+app.get("/api/screen/:name", async (req, res) => {
+  const name = req.params.name;
+  if (!Object.prototype.hasOwnProperty.call(SCREENS, name)) return res.status(404).json({ error: "No such screen" });
+  let c = screenCache[name];
+  try {
+    if (!c || Date.now() - c.at > CACHE_MS) c = screenCache[name] = { at: Date.now(), data: await loadScreen(name) };
+    res.set("Cache-Control", "no-store").json(c.data);
+  } catch (e) {
+    console.error(`screen ${name} error:`, e.message);
+    if (c) return res.json({ ...c.data, stale: true }); // keep the screen up
+    res.status(500).json({ error: "Could not load data" });
+  }
+});
+
+for (const name of Object.keys(SCREENS)) {
+  app.get("/" + name, (_req, res) => res.sendFile(path.join(__dirname, "public", name + ".html")));
+}
 
 app.use(express.static(path.join(__dirname, "public"), { maxAge: 0 }));
 

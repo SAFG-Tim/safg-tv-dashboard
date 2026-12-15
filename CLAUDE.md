@@ -21,6 +21,10 @@ stay up all day, and never show a login screen.
 |---|---|
 | `server.js` | Auth (key → cookie), SQL queries, `/api/data` JSON (60s cache), `/healthz`, demo data |
 | `public/index.html` | The whole UI: CSS, markup, and vanilla JS. Polls `/api/data` every 60s |
+| `screens/<name>.js` | One office screen each (Kevin's TV specs): SQL, `load(pool, today)`, `demo(today)`. Served at `/<name>`, data at `/api/screen/<name>` (60s cache) |
+| `public/<name>.html` | That screen's page. Shares `public/screens.css` (theme from Kevin's mockups) and `public/screens.js` (polling, loop-scrolling lists) |
+| `sql/tv_dashboard_grants.sql` | Grants the `tv_dashboard` login needs. Re-run after SAFG-Data-Sync `setup`, which recreates the views and drops grants |
+| `sql/tv_sales_flags.sql` | One-time view `tv.sales_line_flags` (item Special/Pre-order status, Do Not Commit, committed qty, PO link) read from the raw `netsuite.*` tables, so `setup` leaves it alone |
 | `.do/app.yaml` | DigitalOcean App Platform spec |
 | `data/demo-prices.json` | Real Base prices (Dec 15, 2026) served by `/api/prices` in demo mode |
 | `wordpress/safg-price-list/` | WordPress plugin: `[safg_price_list]` and `[safg_price]` shortcodes that read `/api/prices` |
